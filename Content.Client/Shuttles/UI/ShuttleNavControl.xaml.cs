@@ -296,6 +296,7 @@ public sealed partial class ShuttleNavControl : BaseShuttleControl
             // OH-Changes-end
         }
         // OH-Changes-start, drawOrbits
+        DrawRadarTriangles(handle, worldToShuttle * shuttleToView, xform.MapID);
         if (ourGridId == null)
             DrawPlayerOrbit(handle, worldToShuttle * shuttleToView);
         // OH-Changes-end
