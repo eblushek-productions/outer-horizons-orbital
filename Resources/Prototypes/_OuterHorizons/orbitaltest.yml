@@ -54,3 +54,10 @@
   - type: Thruster
     thrusterType: Main
     thrust: 10240
+
+- type: entity
+  id: MyRadarTriangle
+  components:
+  - type: ShuttleRadarTriangle
+    color: "#ff4040"
+    size: 5

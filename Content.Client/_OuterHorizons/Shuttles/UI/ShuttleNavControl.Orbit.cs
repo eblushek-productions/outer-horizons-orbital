@@ -1,6 +1,8 @@
 using System.Numerics;
 using Content.Shared._OuterHorizons.OrbitalGravity;
+using Content.Shared._OuterHorizons.Shuttles;
 using Robust.Client.Graphics;
+using Robust.Shared.Map;
 using Robust.Shared.Physics.Components;
 using Robust.Shared.Timing;
 using Robust.Client.Player;
@@ -175,6 +177,54 @@ public sealed partial class ShuttleNavControl
 
         handle.DrawLine(start, end, lineColor);
         handle.DrawRect(new UIBox2(end.X - 5, end.Y - 5, end.X + 5, end.Y + 5), lineColor);
+    }
+
+    private readonly Vector2[] _triangleVerts = new Vector2[3];
+
+    /// Маркеры-треугольники для сущностей с ShuttleRadarTriangleComponent.
+    private void DrawRadarTriangles(DrawingHandleScreen handle, Matrix3x2 worldToView, MapId mapId)
+    {
+        // Границы видимой области в пикселях с небольшим запасом.
+        var viewBounds = new Box2(-32f, -32f, PixelSize.X + 32f, PixelSize.Y + 32f);
+
+        var verts = _triangleVerts;
+        var query = EntManager.EntityQueryEnumerator<ShuttleRadarTriangleComponent, TransformComponent>();
+
+        while (query.MoveNext(out var comp, out var xform))
+        {
+            if (!comp.Enabled || xform.MapID != mapId)
+                continue;
+
+            var (worldPos, worldRot) = _transform.GetWorldPositionRotation(xform);
+            var center = Vector2.Transform(worldPos, worldToView);
+
+            if (!viewBounds.Contains(center))
+                continue;
+
+            var size = comp.Size * UIScale;
+
+            // Направление вершины в экранных координатах.
+            var dir = new Vector2(0f, -1f); // вверх по экрану
+            if (comp.RotateWithEntity)
+            {
+                // Направление считаем через две точки, а не через TransformNormal.
+                var tip = Vector2.Transform(worldPos + worldRot.ToWorldVec(), worldToView);
+                var screenDir = tip - center;
+                var len = screenDir.Length();
+                if (len > 0.0001f)
+                    dir = screenDir / len;
+            }
+
+            var perp = new Vector2(-dir.Y, dir.X);
+
+            verts[0] = center + dir * size;
+            verts[1] = center - dir * size * 0.6f + perp * size * 0.6f;
+            verts[2] = center - dir * size * 0.6f - perp * size * 0.6f;
+
+            var color = Color.ToSrgb(comp.Color);
+            handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, verts, color.WithAlpha(0.8f));
+            handle.DrawPrimitives(DrawPrimitiveTopology.LineStrip, verts, color);
+        }
     }
 
     // Отладочный след движения грида.
