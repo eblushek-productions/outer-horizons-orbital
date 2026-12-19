@@ -1,6 +1,6 @@
 - type: entity
-  parent: OH14_ClothingBackpackBasic
-  id: ClothingBackpackSatchelBasic
+  parent: OH14_ClothingBackpackBase
+  id: ClothingBackpackSatchelBase
   name: сумка
   description: Изначально тарра использовали свой хвост для ношения различных сумок и рюкзачков, но в конце концов, они догадались что это можно носить и на спине.
   components:
@@ -28,7 +28,7 @@
     - 0,0,5,3
 
 - type: entity
-  parent: ClothingBackpackSatchelBasic
+  parent: ClothingBackpackSatchelBase
   id: ClothingBackpackSatchelUco
   name: бордовая сумка
   components:

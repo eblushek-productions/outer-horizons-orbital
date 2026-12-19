@@ -1,6 +1,6 @@
 - type: entity
   parent: [ OH14_BaseItem, ClothingShoesBase, BaseToggleClothing]
-  id: OH14_ClothingShoesBootsMagBasic
+  id: OH14_ClothingShoesBootsMagBase
   name: магнитные ботинки
   description: Позволяют вам крепко закрепится к металлической обшивке корабля. Однако учтите, что передвигаться в них будет так же тяжело как и без гравитации.
   # abstract: true

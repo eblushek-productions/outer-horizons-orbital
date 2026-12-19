@@ -1,6 +1,6 @@
 - type: entity
   parent: [ ClothingOuterEVASuitBase, OH14_BaseItem ]
-  id: OH14_ClothingOuterHardsuitEVABasic
+  id: OH14_ClothingOuterHardsuitEVABase
   categories: [ ForkFiltered ]
   name: ЕВА "Пилигримм"
   description: Простой и гибкий скафандр с наилучшей гибкостью для работы в открытом космосе.
@@ -35,7 +35,7 @@
     - SuitEVA
 
 - type: entity
-  parent: OH14_ClothingOuterHardsuitEVABasic
+  parent: OH14_ClothingOuterHardsuitEVABase
   id: OH14_ClothingOuterHardsuitUCO
   name: ЕВА "M1TTY"
   components:
@@ -45,10 +45,10 @@
     sprite: _OuterHorizons/Clothing/OuterClothing/Hardsuits/uco.rsi
 
 - type: entity
-  parent: OH14_ClothingOuterHardsuitEVABasic
+  parent: OH14_ClothingOuterHardsuitEVABase
   id: OH14_ClothingOuterHardsuitOrange
   name: ЕВА "BCS"
-  description: Basic Civilian Spacesuit, общественное достояние с публичными реквезитами чертежей, максимально упрощен для возможности сборки на дому.
+  description: Base Civilian Spacesuit, общественное достояние с публичными реквезитами чертежей, максимально упрощен для возможности сборки на дому.
   components:
   - type: Sprite
     sprite: _OuterHorizons/Clothing/OuterClothing/Hardsuits/orange.rsi

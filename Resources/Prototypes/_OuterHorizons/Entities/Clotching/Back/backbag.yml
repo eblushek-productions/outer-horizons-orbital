@@ -1,6 +1,6 @@
 - type: entity
   parent: [ OH14_ItemSFXFabric, ClothingBackpack ]
-  id: OH14_ClothingBackpackBasic
+  id: OH14_ClothingBackpackBase
   categories: [ ForkFiltered ]
   name: темный рюкзак
   description: Большой, черный рюкзак с нашивкой логотипа A-CORP. По бокам имеются дополнительные карманы

@@ -1,6 +1,6 @@
 - type: entity
   parent: [ OH14_BaseItem, ClothingHeadBase ]
-  id: OH14_BasicWeldingMask
+  id: OH14_BaseWeldingMask
   name: welding mask
   abstract: true
   components:
@@ -17,7 +17,7 @@
     pathToOverlayImage: "/Textures/_OuterHorizons/Effects/Overlays/Trying3.png"
 
 - type: entity
-  parent: OH14_BasicWeldingMask
+  parent: OH14_BaseWeldingMask
   id: OH14_ClothingHeadWeldingMask
   name: сварочная маска
   description: Сварочная маска была придумана в 960м году, Тарра до 960го - ммм, искры в глазах))).

@@ -1,6 +1,6 @@
 - type: entity
   parent:  [ OH14_BaseItem, ClothingShoesBaseButcherable ]
-  id: OH14_ClothingShoesBasic
+  id: OH14_ClothingShoesBase
   name: туфли
   description: Революционное изобретение в области ношения одежды, защищает ваши ступни от холодного металлического пола.
   components:
