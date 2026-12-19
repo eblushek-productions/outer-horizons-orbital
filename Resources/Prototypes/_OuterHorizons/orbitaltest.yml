@@ -28,6 +28,7 @@
   id: DebugComputerShuttle
   name: _тести
   description: Used to pilot a shuttle.
+  categories: [ ForkFiltered ]
   components:
   - type: RadarConsole
     maxRange: 768
@@ -37,6 +38,7 @@
   parent: ThrusterLarge
   name: _main engine
   description: A powerful engine for orbital corrections. Works only while main engines are enabled in the shuttle console.
+  categories: [ ForkFiltered ]
   components:
   - type: Thruster
     thrusterType: Main
@@ -50,6 +52,7 @@
   parent: DebugThruster
   name: _main engine
   suffix: DEBUG
+  categories: [ ForkFiltered ]
   components:
   - type: Thruster
     thrusterType: Main
