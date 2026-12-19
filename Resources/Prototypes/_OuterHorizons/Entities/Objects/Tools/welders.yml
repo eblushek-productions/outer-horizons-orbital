@@ -1,0 +1,124 @@
+- type: entity
+  abstract: true
+  parent: [ OH14_ItemSFXAlt, OH14_BaseItem]
+  id: OH14_BaseWelder
+  components:
+  - type: Sprite
+    sprite: _OuterHorizons/Objects/Tools/welder.rsi
+    layers:
+    - state: icon
+      map: ["base"]
+    - state: welder_flame
+      visible: false
+      shader: unshaded
+      map: ["enum.ToggleableVisuals.Layer"]
+  - type: Item
+    size: Normal
+    sprite: _OuterHorizons/Objects/Tools/welder.rsi
+  - type: EmitSoundOnLand
+    sound:
+      path: /Audio/Items/welder_drop.ogg
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        enum.ToggleableVisuals.Layer:
+          True: { visible: true }
+          False: { visible: false }
+  - type: ItemToggleExaminableStatus
+  - type: ItemToggle
+    predictable: false
+    soundActivate:
+      collection: WelderOn
+      params:
+        variation: 0.125
+        volume: -5
+    soundDeactivate:
+      collection: WelderOff
+      params:
+        variation: 0.125
+        volume: -5
+  - type: ItemToggleMeleeWeapon
+    activatedSoundOnHit:
+      path: /Audio/Weapons/Guns/Hits/energy_meat1.ogg
+      params:
+        variation: 0.250
+        volume: -10
+    activatedSoundOnHitNoDamage:
+      path: /Audio/Weapons/Guns/Hits/energy_meat1.ogg
+      params:
+        variation: 0.250
+        volume: -12
+    deactivatedSoundOnHitNoDamage:
+      collection: MetalThud
+    activatedDamage:
+      types:
+        Heat: 8
+  - type: ItemToggleSize
+    activatedSize: Large
+  - type: ItemToggleHot
+  - type: ComponentToggler
+    components:
+    - type: IgniteOnMeleeHit
+    - type: DisarmMalus
+      malus: 0.6
+  - type: ToggleableVisuals
+    spriteLayer: flame
+    inhandVisuals:
+      left:
+      - state: inhand-left-flame
+        shader: unshaded
+      right:
+      - state: inhand-right-flame
+        shader: unshaded
+  - type: UseDelay
+  - type: MeleeWeapon
+    wideAnimationRotation: -90
+    damage:
+      types:
+        Blunt: 5
+    soundHit:
+      collection: MetalThud
+  - type: RefillableSolution
+    solution: welder
+  - type: Tool
+    useSound:
+      collection: Welder
+    qualities: [ Welding ]
+  - type: Welder
+  - type: PointLight
+    enabled: false
+    radius: 1.5
+    color: orange
+    netsync: false
+  - type: ItemTogglePointLight
+  - type: Appearance
+  - type: IgnitionSource
+    temperature: 700
+  - type: Solution
+    id: welder
+    solution:
+      maxVol: 60
+
+- type: entity
+  id: OH14_WelderEmpty
+  parent: OH14_BaseWelder
+  name: welding tool
+  description: "Melts anything as long as it's fueled, don't forget your eye protection!"
+  suffix: Empty
+  components:
+  - type: RequiresEyeProtection
+  - type: Solution
+    solution:
+      maxVol: 100
+
+- type: entity
+  id: OH14_WelderFilled
+  parent: OH14_WelderEmpty
+  name: welding tool
+  suffix: Filled
+  components:
+  - type: Solution
+    solution:
+      reagents:
+      - ReagentId: WeldingFuel
+        Quantity: 100
