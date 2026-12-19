@@ -1,0 +1,177 @@
+- type: entity
+  id: OH14_BaseAPC
+  parent: OH14_BaseWallmount
+  name: APC
+  description: A control terminal for the area's electrical systems.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -9
+    range: 2
+    sound:
+      path: /Audio/Ambience/Objects/hdd_buzz.ogg
+  - type: Appearance
+  # - type: ApcVisuals
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: _OuterHorizons/Structures/Power/apc.rsi
+    offset: "0, -0.1"
+    layers:
+    - state: base
+    - state: display_charging
+      shader: unshaded
+      map: ["enum.ApcVisualLayers.ChargeState"]
+    - state: panel_open
+      map: ["enum.WiresVisualLayers.MaintenancePanel"]
+      offset: "0, -0.12"
+      visible: false
+    - state: panel_closed
+      map: ["enum.WiresVisualLayers.MaintenancePanelClosed"]
+      visible: true
+  - type: GenericVisualizer
+    visuals:
+      enum.WiresVisuals.MaintenancePanelState:
+        enum.WiresVisualLayers.MaintenancePanelClosed:
+          True: { visible: false }
+          False: { visible: true }
+  # - type: PointLight
+  #   radius: 1.5
+  #   energy: 3.0
+  #   color: "#3db83b"
+  #   castShadows: false
+  #   netsync: false
+  # - type: AccessReader
+  #   access: [["Engineering"]]
+  - type: Battery
+    netsync: false
+    maxCharge: 50000
+    startingCharge: 0
+  - type: ExaminableBattery
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: MVPower
+      output:
+        !type:CableDeviceNode
+        nodeGroupID: Apc
+  - type: PowerMonitoringDevice
+    group: APC
+    sourceNode: input
+    loadNode: output
+    collectionName: apc
+    sprite: _OuterHorizons/Structures/Power/apc.rsi
+    state: static
+  - type: BatteryCharger
+    voltage: Medium
+  - type: PowerProvider
+    voltage: Apc
+  - type: Apc
+    voltage: Apc
+  - type: ExtensionCableProvider
+  - type: UserInterface
+    interfaces:
+      enum.ApcUiKey.Key:
+        type: ApcBoundUserInterface
+      enum.WiresUiKey.Key:
+        type: WiresBoundUserInterface
+  - type: ActivatableUI
+    inHandsOnly: false
+    key: enum.ApcUiKey.Key
+  # - type: Construction
+  #   graph: APC
+  #   node: apc
+  - type: PowerNetworkBattery
+    maxSupply: 10000
+    maxChargeRate: 5000
+    supplyRampTolerance: 1000
+    supplyRampRate: 500
+  - type: WallMount
+  - type: WiresPanel
+  - type: Wires
+    alwaysRandomize: true
+    boardName: wires-board-name-apc
+    layoutId: APC
+  - type: WiresVisuals
+  - type: Damageable
+    damageModifierSet: SteelMod
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: StationInfiniteBatteryTarget
+  - type: Electrified
+    onHandInteract: false
+    onInteractUsing: false
+    onBump: false
+    requirePower: true
+    mediumVoltageNode: input
+    lowVoltageNode: output
+  - type: LightningTarget
+    priority: 1
+  - type: PowerGridCheckNotify
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.25,-0.45,0.25,0.05"
+        density: 5
+        mask:
+        - FullTileMask
+
+- type: entity
+  id: OH14_OpenAPC
+  parent: OH14_BaseAPC
+  suffix: Open
+  components:
+  - type: WiresPanel
+    open: true
+
+# APCs in use
+- type: entity
+  id: OH14_APC
+  parent: OH14_BaseAPC
+  suffix: Charged, 50kJ
+  components:
+  - type: Battery
+    startingCharge: 50000
+
+# Frame
+
+- type: entity
+  parent: OH14_BaseWallmount
+  id: OH14_FrameAPC
+  name: APC frame
+  description: APC frame description.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Sprite
+    sprite: _OuterHorizons/Structures/Power/apc.rsi
+    state: frame
+  # - type: Construction
+  #   graph: OH14_APC
+  #   node: apcFrame
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+

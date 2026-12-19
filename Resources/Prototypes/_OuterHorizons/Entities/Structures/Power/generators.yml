@@ -1,0 +1,103 @@
+- type: entity
+  id: OH14_DebugGenerator
+  name: debug generator
+  categories: [ ForkFiltered ]
+  parent: BaseGenerator
+  suffix: Generator, DEBUG
+  components:
+  - type: Sprite
+    sprite: _OuterHorizons/Structures/Power/debug_generator.rsi
+    state: icon
+  - type: PowerSupplier
+    supplyRate: 300000
+    supplyRampRate: 50000
+    supplyRampTolerance: 500
+
+- type: entity
+  name: FTE generator
+  description: FTE generator description.
+  parent: OH14_BaseConsumingGeneratorSwitchable
+  id: OH14_GeneratorTEF
+  suffix: Fuel, 20 kW
+  components:
+    - type: NodeContainer
+      examinable: true
+      nodes:
+        output_hv:
+          !type:CableDeviceNode
+          nodeGroupID: HVPower
+        output_mv:
+          !type:CableDeviceNode
+          nodeGroupID: MVPower
+          enabled: false
+    # - type: Construction
+    #   graph: OH14_GeneratorTEF
+    #   node: OH14_GeneratorTEF
+    - type: AmbientSound
+      range: 4
+      volume: -5
+      sound:
+        path: /Audio/Ambience/Objects/engine_hum.ogg
+      enabled: false
+    - type: Sprite
+      sprite: _OuterHorizons/Structures/Power/fuel_generator.rsi
+      noRot: true
+      layers:
+        - state: icon
+        - state: on_unshaded
+          map: [ "enum.GeneratorVisualLayers.Unlit" ]
+          shader: unshaded
+          visible: false
+    - type: GenericVisualizer
+      visuals:
+        enum.GeneratorVisuals.Running:
+          enum.GeneratorVisualLayers.Unlit:
+            True: { visible: true }
+            False: { visible: false }
+    - type: FuelGenerator
+      targetPower: 5000
+      minTargetPower: 4000
+      optimalPower: 20000
+      maxTargetPower: 20000
+      optimalBurnRate: 0.11111111
+      fuelEfficiencyConstant: 0.3
+    - type: ChemicalFuelGeneratorAdapter
+      solution: tank
+      reagents:
+        WeldingFuel: 1
+    - type: SolutionContainerManager
+      solutions:
+        tank:
+          maxVol: 100
+    - type: RefillableSolution
+      solution: tank
+    - type: PortableGenerator
+      startSoundEmpty: { collection: GeneratorTugEmpty }
+      startSound: { collection: GeneratorTug }
+      startChance: 1
+    - type: PowerMonitoringDevice
+      group: Generator
+      loadNodes:
+        - output_hv
+        - output_mv
+    - type: PowerSupplier
+      supplyRampTolerance: 2000
+    - type: GeneratorExhaustGas
+      gasType: CarbonDioxide
+      moleRatio: 0.5
+    - type: Explosive
+      explosionType: Default
+      tileBreakScale: 0
+    - type: Destructible
+      thresholds:
+        - trigger:
+            !type:DamageTrigger
+            damage: 100
+          behaviors:
+            - !type:SolutionExplosionBehavior
+              solution: tank
+            - !type:PlaySoundBehavior
+              sound:
+                collection: MetalBreak
+            - !type:DoActsBehavior
+              acts: ["Destruction"]

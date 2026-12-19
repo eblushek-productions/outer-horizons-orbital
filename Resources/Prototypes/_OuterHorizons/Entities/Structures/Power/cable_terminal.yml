@@ -1,0 +1,45 @@
+- type: entity
+  id: OH14_CableTerminal
+  categories: [ ForkFiltered ]
+  name: cable terminal
+  description: Cable terminal description.
+  placement:
+    mode: SnapgridCenter
+  components:
+    - type: Sprite
+      sprite: _OuterHorizons/Structures/Power/cable_terminal.rsi
+      state: term
+      drawdepth: BelowFloor
+    - type: Clickable
+    - type: InteractionOutline
+    - type: CollideOnAnchor
+    - type: Transform
+      anchored: true
+    - type: Damageable
+      damageContainer: StructuralInorganic
+      damageModifierSet: Metallic
+    - type: Destructible
+      thresholds:
+        - trigger:
+            !type:DamageTrigger
+            damage: 25
+          behaviors:
+            - !type:DoActsBehavior
+              acts: ["Destruction"]
+    - type: Visibility
+      layer: 1
+    - type: Appearance
+    - type: SubFloorHide
+      blockAmbience: false
+      blockInteractions: false
+    # - type: Construction
+    #   graph: OH14_CableTerminal
+    #   node: cable_terminal
+    - type: NodeContainer
+      nodes:
+        powerHV:
+          !type:CableTerminalNode
+          nodeGroupID: HVPower
+        powerMV:
+          !type:CableTerminalNode
+          nodeGroupID: MVPower

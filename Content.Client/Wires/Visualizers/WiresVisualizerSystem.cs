@@ -34,5 +34,6 @@ public sealed partial class WiresVisualizerSystem : VisualizerSystem<WiresVisual
 /// </summary>
 public enum WiresVisualLayers : byte
 {
-    MaintenancePanel
+    MaintenancePanel,
+    MaintenancePanelClosed // OH-Changes, визуал открытых панелей
 }
