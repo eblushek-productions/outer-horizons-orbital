@@ -2,8 +2,8 @@
   parent: [ ClothingHeadEVAHelmetBase, OH14_BaseItem ]
   id: OH14_ClothingHeadHelmetEVABase
   categories: [ ForkFiltered ]
-  name: шлем ЕВА "Пилигримм"
-  description: Фонарик в комплект не входит.
+  name: EVA helmet "Pilligrim"
+  description: EVA helmet description.
   components:
   - type: HideLayerClothing
     layers:
@@ -41,7 +41,7 @@
 - type: entity
   parent: OH14_ClothingHeadHelmetEVABase
   id: OH14_ClothingHeadHelmetUCO
-  name: шлем ЕВА "M1TTY"
+  name: EVA helmet "M1TTY"
   components:
   - type: Sprite
     sprite: _OuterHorizons/Clothing/Head/Hardsuits/uco.rsi
@@ -61,7 +61,7 @@
 - type: entity
   parent: OH14_ClothingHeadHelmetEVABase
   id: OH14_ClothingHeadHelmetOrange
-  name: шлем ЕВА "BCS"
+  name: EVA helmet "BCS"
   description: Base Civilian Spacesuit, общественное достояние с публичными реквезитами чертежей, максимально упрощен для возможности сборки на дому.
   components:
   - type: Sprite

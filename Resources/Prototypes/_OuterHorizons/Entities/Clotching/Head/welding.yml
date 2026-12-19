@@ -19,8 +19,8 @@
 - type: entity
   parent: OH14_BaseWeldingMask
   id: OH14_ClothingHeadWeldingMask
-  name: сварочная маска
-  description: Сварочная маска была придумана в 960м году, Тарра до 960го - ммм, искры в глазах))).
+  name: welding mask
+  description: Welding mask description.
   components:
   - type: Sprite
     sprite: _OuterHorizons/Clothing/Head/welding.rsi

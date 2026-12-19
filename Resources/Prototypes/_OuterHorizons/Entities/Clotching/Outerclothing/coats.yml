@@ -2,8 +2,8 @@
   parent: [ OH14_ItemSFXFabric, ClothingOuterStorageBase ]
   id: OH14_ClothingOuterCoatUco
   categories: [ ForkFiltered ]
-  name: жилетка
-  description: Толстая жилетка из синтетической ткани. Рукава отсутствуют, перчатки не помогут, вы обречены.
+  name: Coat
+  description: Coat description.
   components:
   - type: Sprite
     sprite: _OuterHorizons/Clothing/OuterClothing/Coats/uco.rsi
@@ -38,8 +38,8 @@
   parent: OH14_ClothingOuterCoatUco
   id: OH14_ClothingOuterCoatRre
   categories: [ ForkFiltered ]
-  name: куртка
-  description: Легкая куртка для ветренной погоды. Без понятия, каким образом вы здесь найдете ветер, но все именно так.
+  name: Jacket
+  description: Jacket description.
   components:
   - type: Sprite
     sprite: _OuterHorizons/Clothing/OuterClothing/Coats/rre.rsi

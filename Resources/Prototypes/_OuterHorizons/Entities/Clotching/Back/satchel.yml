@@ -1,8 +1,8 @@
 - type: entity
   parent: OH14_ClothingBackpackBase
   id: ClothingBackpackSatchelBase
-  name: сумка
-  description: Изначально тарра использовали свой хвост для ношения различных сумок и рюкзачков, но в конце концов, они догадались что это можно носить и на спине.
+  name: Satchel
+  description: Satchel description.
   components:
   - type: Appearance
   - type: InworldSprite
@@ -30,7 +30,7 @@
 - type: entity
   parent: ClothingBackpackSatchelBase
   id: ClothingBackpackSatchelUco
-  name: бордовая сумка
+  name: Red satchel
   components:
   - type: Sprite
     sprite: _OuterHorizons/Clothing/Back/Satchels/satchel_uco.rsi

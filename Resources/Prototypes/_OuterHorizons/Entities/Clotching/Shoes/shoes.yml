@@ -1,8 +1,8 @@
 - type: entity
   parent:  [ OH14_BaseItem, ClothingShoesBaseButcherable ]
   id: OH14_ClothingShoesBase
-  name: туфли
-  description: Революционное изобретение в области ношения одежды, защищает ваши ступни от холодного металлического пола.
+  name: shoes
+  description: Shoes description.
   components:
   - type: Sprite
     sprite: _OuterHorizons/Clothing/Shoes/basic.rsi
@@ -15,8 +15,8 @@
 - type: entity
   parent:  [ OH14_BaseItem, ClothingShoesBaseButcherable ]
   id: OH14_ClothingBoots
-  name: берцы
-  description: Стандартные берцы любого уважающего себя офицера.
+  name: boots
+  description: Boots description.
   components:
   - type: Sprite
     sprite: _OuterHorizons/Clothing/Shoes/boots.rsi
