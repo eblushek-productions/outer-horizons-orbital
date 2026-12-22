@@ -1,7 +1,7 @@
 - type: entity
   name: wirecutter
   parent: BaseItem
-  id: Wirecutter
+  id: OH14_Wirecutter
   description: This kills the wire.
   components:
   - type: EmitSoundOnLand
@@ -9,6 +9,7 @@
       path: /Audio/Items/wirecutter_drop.ogg
   - type: Tag
     tags:
+    - OH14_Tools
     - Wirecutter
   - type: Sprite
     sprite: _OuterHorizons/Objects/Tools/wirecutters.rsi

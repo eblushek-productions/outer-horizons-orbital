@@ -1,0 +1,52 @@
+- type: entity
+  id: OH14_EmergencyLight
+  name: аварийная лампа
+  description: Небольшая аварийная лампа с аккумулятором. Будет пищать еще какое-то время, пока в конце концов, это место не умрет в тишине.
+  parent: OH14_AlwaysPoweredWallLight
+  suffix: ""
+  components:
+  - type: PointLight
+    enabled: false
+    radius: 5
+    energy: 0.6
+    offset: "0, -0.6"
+    color: "#7CFC00"
+    mask: /Textures/_OuterHorizons/Effects/LightMasks/double_cone.png
+  - type: ApcPowerReceiver
+  - type: ExtensionCableReceiver
+  - type: Battery
+    maxCharge: 30000
+    startingCharge: 0
+  - type: EmergencyLight
+  - type: RotatingLight
+    speed: 120
+  - type: Sprite
+    sprite: _OuterHorizons/Structures/Wallmounts/Lighting/emergency_light.rsi
+    layers:
+    - state: base
+      map: [ "enum.EmergencyLightVisualLayers.Base" ]
+    - state: emergency_light
+      map: [ "enum.EmergencyLightVisualLayers.LightOff" ]
+    - state: emergency_light_on
+      map: [ "enum.EmergencyLightVisualLayers.LightOn" ]
+      shader: "unshaded"
+      visible: false
+  - type: Appearance
+  # - type: Construction
+  #   graph: LightFixture
+  #   node: emergencyLight
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wallmount

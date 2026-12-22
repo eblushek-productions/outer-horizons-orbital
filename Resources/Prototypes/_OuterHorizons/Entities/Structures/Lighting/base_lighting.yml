@@ -1,0 +1,298 @@
+- type: entity
+  abstract: true
+  id: OH14_BaseWallLight
+  categories: [ ForkFiltered ]
+  placement:
+    mode: SnapgridCenter
+    snap:
+    - Wallmount
+  components:
+  - type: MeleeSound
+    soundGroups:
+      Brute:
+        collection: GlassSmash
+  - type: Transform
+    anchored: true
+  - type: Pullable
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    sprite: _OuterHorizons/Structures/Wallmounts/Lighting/light_tube.rsi
+    drawdepth: WallMountedItems
+    layers:
+    - map: ["enum.PoweredLightLayers.Base"]
+      state: base
+    - map: ["enum.PoweredLightLayers.Glow"]
+      state: glow
+      shader: unshaded
+  - type: PointLight
+    color: "#99A8B2" # FFE4CE > c1cbce
+    energy: 0.8
+    radius: 10
+    softness: 1
+    offset: "0, -0.6"
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.4,0.35,0.4,0.5"
+        density: 190
+        mask:
+        - None
+        layer:
+        - TabletopMachineLayer
+  - type: PlacementReplacement
+    key: lights
+
+- type: entity
+  parent: OH14_BaseWallLight
+  id: OH14_AlwaysPoweredWallLight
+  name: light
+  suffix: Always powered
+  description: "An always powered light."
+  components:
+  # - type: Construction
+  #   graph: LightFixture
+  #   node: tubeLight
+  - type: Sprite
+    sprite: _OuterHorizons/Structures/Wallmounts/Lighting/light_tube.rsi
+    drawdepth: WallMountedItems
+    layers:
+    - map: ["enum.PoweredLightLayers.Base"]
+      state: base
+    - map: ["enum.PoweredLightLayers.Glow"]
+      state: glow
+      shader: unshaded
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+
+- type: entity
+  parent: OH14_AlwaysPoweredWallLight
+  id: OH14_PoweredlightEmpty
+  name: light
+  suffix: Empty
+  description: "A light fixture. Draws power and produces light when equipped with a light tube."
+  components:
+  - type: Sprite
+    sprite: _OuterHorizons/Structures/Wallmounts/Lighting/light_tube.rsi
+    state: empty
+  - type: PointLight
+    enabled: false
+  - type: PoweredLight
+    bulb: Tube
+    turnOnSound: /Audio/_OuterHorizons/Machines/light_on.ogg
+  - type: SpookyPoweredLight
+  - type: ContainerContainer
+    containers:
+      light_bulb: !type:ContainerSlot
+  - type: ApcPowerReceiver
+  - type: ExtensionCableReceiver
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: SmartLight
+  - type: WirelessNetwork
+    range: 200
+  - type: DeviceLinkSink
+    ports:
+      - On
+      - Off
+      - Toggle
+  - type: Appearance
+  - type: PoweredLightVisuals
+    blinkingSound:
+      path: "/Audio/_OuterHorizons/Machines/light_off.ogg"
+    spriteStateMap:
+      empty: empty
+      off: base
+      on: base
+      broken: broken
+      burned: burned
+  - type: DamageOnInteract
+    damage:
+      types:
+        Heat: 2
+    popupText: powered-light-component-burn-hand
+
+- type: entity
+  parent: OH14_PoweredlightEmpty
+  id: OH14_Poweredlight
+  suffix: ""
+  components:
+  - type: Sprite
+    state: base
+  - type: PointLight
+    enabled: true
+  - type: PoweredLight
+    hasLampOnSpawn: OH14_LightTube
+  - type: AmbientOnPowered
+  - type: AmbientSound
+    volume: -15
+    range: 2
+    sound:
+      path: /Audio/Ambience/Objects/light_hum.ogg
+
+- type: entity
+  id: OH14_PoweredlightWarm
+  suffix: "Теплый"
+  parent: OH14_Poweredlight
+  components:
+  - type: PointLight
+    color: "#E48B57" # FFE4CE > e4a877
+    energy: 0.8
+    radius: 10
+    softness: 0.5
+    offset: "0, -0.6"
+  - type: PoweredLight
+    hasLampOnSpawn: OH14_LightTubeWarm
+
+- type: entity
+  id: OH14_PoweredlightGreen
+  suffix: "Зеленый"
+  parent: OH14_Poweredlight
+  components:
+  - type: PointLight
+    color: "#69b68f"
+    energy: 0.8
+    radius: 8
+    softness: 1.5
+    offset: "0, -0.6"
+  - type: PoweredLight
+    hasLampOnSpawn: OH14_LightTubeGreen
+
+#Small lights
+
+- type: entity
+  parent: OH14_BaseWallLight
+  id: OH14_SmallLight
+  name: small light
+  suffix: Always Powered
+  description: "An always powered light."
+  components:
+    # - type: Construction
+    #   graph: LightFixture
+    #   node: bulbLight
+    - type: AmbientSound
+      volume: -15
+      range: 2
+      sound:
+        path: /Audio/Ambience/Objects/light_hum.ogg
+    - type: Sprite
+      sprite: _OuterHorizons/Structures/Wallmounts/Lighting/light_small.rsi
+      state: base
+    - type: PointLight
+      color: "#FFE4CE" # c1cbce > FFE4CE
+      energy: 1.0
+      radius: 6
+      softness: 1.1
+      enabled: true
+    - type: Fixtures
+      fixtures:
+        fix1:
+          shape:
+            !type:PhysShapeAabb
+            bounds: "-0.1,0.255,0.1,0.5"
+          density: 190
+          mask:
+          - None
+          layer:
+          - TabletopMachineLayer
+    - type: Destructible
+      thresholds:
+      - trigger:
+          !type:DamageTrigger
+          damage: 25
+        behaviors:
+        - !type:EmptyAllContainersBehaviour
+        - !type:DoActsBehavior
+          acts: ["Destruction"]
+
+- type: entity
+  parent: OH14_SmallLight
+  id: OH14_PoweredSmallLightEmpty
+  name: small light
+  suffix: Empty
+  description: "A light fixture. Draws power and produces light when equipped with a light bulb."
+  components:
+  - type: Sprite
+    sprite: _OuterHorizons/Structures/Wallmounts/Lighting/light_small.rsi
+    state: empty
+  - type: AmbientSound
+    enabled: false
+  - type: PointLight
+    enabled: false
+  - type: ContainerContainer
+    containers:
+      light_bulb: !type:ContainerSlot
+  - type: PoweredLight
+    bulb: Bulb
+    turnOnSound: /Audio/_OuterHorizons/Machines/light_on.ogg
+  - type: SpookyPoweredLight
+  - type: ApcPowerReceiver
+  - type: ExtensionCableReceiver
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: SmartLight
+  - type: WirelessNetwork
+    range: 200
+  - type: Appearance
+  - type: PoweredLightVisuals
+    blinkingSound:
+      path: "/Audio/_OuterHorizons/Machines/light_off.ogg"
+    spriteStateMap:
+      empty: empty
+      off: base
+      on: base
+      broken: broken
+      burned: burned
+  - type: DeviceLinkSink
+    ports:
+      - On
+      - Off
+      - Toggle
+  - type: DamageOnInteract
+    damage:
+      types:
+        Heat: 1
+    popupText: powered-light-component-burn-hand
+
+- type: entity
+  id: OH14_PoweredSmallLight
+  suffix: ""
+  parent: OH14_PoweredSmallLightEmpty
+  components:
+  - type: Sprite
+    state: base
+  - type: PointLight
+    enabled: true
+  - type: PoweredLight
+    hasLampOnSpawn: OH14_LightBulb
+
+- type: entity
+  id: OH14_PoweredSmallLightRed
+  suffix: "Красный"
+  parent: OH14_PoweredSmallLightEmpty
+  components:
+  - type: PointLight
+    color: "#C71A1C"
+    energy: 2
+    radius: 5
+    softness: 1
+    offset: "0, -0.6"
+    enabled: true
+  - type: Sprite
+    state: base
+  - type: PoweredLight
+    hasLampOnSpawn: OH14_LightBulbRed
