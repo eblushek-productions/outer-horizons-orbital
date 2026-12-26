@@ -1,4 +1,5 @@
 - type: entity
+  parent: VeryBrightBloom
   id: MuzzleFlashEffect
   categories: [ HideSpawnMenu ]
   components:

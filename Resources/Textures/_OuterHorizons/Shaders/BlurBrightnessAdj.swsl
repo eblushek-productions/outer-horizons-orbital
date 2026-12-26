@@ -1,0 +1,9 @@
+light_mode unshaded;
+
+uniform highp float Bright = 1.0;
+
+void fragment() {
+    highp vec4 tex = zTexture(UV);
+    highp vec4 col = vec4(tex.rgb * Bright*1.0, tex.a) ;//tex * 10000.0 * 140.0;//vec4(1.0,2.0,0.0,1.0)*1430.0;////original + (vec4(blurred.rgb,GetBrightness(blurred.rgb*5)) - original);//original + (blurred - original)*0.5;//vec4(blurred.rgb*BloomIntensity,blurred.a);
+    COLOR = col;//vec4(1.0,2.0,0.0,1.0);//
+}

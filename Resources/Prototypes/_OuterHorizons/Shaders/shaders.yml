@@ -14,3 +14,40 @@
     FalloffStrength: 0.25
     FalloffPow: 3.0
     HDR: 1.5
+
+- type: shader
+  id: BlurSh
+  kind: source
+  path: "/Textures/_OuterHorizons/Shaders/BlurSh.swsl"
+  blend_mode: add
+
+
+- type: shader
+  id: BlurBrightnessAdj
+  kind: source
+  path: "/Textures/_OuterHorizons/Shaders/BlurBrightnessAdj.swsl"
+  blend_mode: add
+
+- type: shader
+  id: BlurShPass3X
+  kind: source
+  path: "/Textures/_OuterHorizons/Shaders/BlurShPass3X.swsl"
+
+- type: shader
+  id: BlurShPass3Y
+  kind: source
+  path: "/Textures/_OuterHorizons/Shaders/BlurShPass3Y.swsl"
+
+- type: shader
+  id: BlurShPrePass
+  kind: source
+  path: "/Textures/_OuterHorizons/Shaders/BlurShPass1.swsl"
+  blend_mode: add
+
+- type: shader
+  id: BlurShPass1
+  kind: source
+  path: "/Textures/_OuterHorizons/Shaders/BlurShPass2.swsl"
+  blend_mode: add
+  params:
+    MULT: 1.0

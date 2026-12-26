@@ -5,6 +5,7 @@
 
 #Basic lights
 - type: entity
+  parent: VeryBrightBloom
   abstract: true
   id: BaseWallLight
   placement:

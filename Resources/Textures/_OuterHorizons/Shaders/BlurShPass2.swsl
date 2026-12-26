@@ -1,0 +1,34 @@
+uniform sampler2D SCREEN_TEXTURE;
+uniform sampler2D DOWNSCALED_TEXTURE;
+uniform highp float MULT;
+uniform highp float BACK;
+uniform highp vec2 PS;
+//uniform sampler2D BLURRED_TEXTURE;
+//uniform highp float BloomIntensity = 1.5;
+
+void fragment() {
+
+    //highp float threshold = (2 - MULT)*0.01;
+    highp vec4 original = texture(SCREEN_TEXTURE, vec2(UV.x,-UV.y+1.0));
+    highp vec4 downsampled = texture(DOWNSCALED_TEXTURE, vec2(UV.x,-UV.y+1.0));
+    //highp vec4 new =
+    //vec4(
+    //max(0.0,downsampled.r - threshold),
+   // max(0.0,downsampled.g - threshold),
+    //max(0.0,downsampled.b - threshold),
+    //1.0
+    //);
+    //new = vec4(new.rgb, GetBrightness(new.rgb)*MULT*10);
+
+    //vec4(max(0.0,original.r-threshold),max(0.0,original.g-threshold),max(0.0,original.b-threshold),GetSaturation(original.rgb)*1.0-threshold);// * (MULT>=0.8?1.0:0.0);
+    //GetSaturation(original.rgb)*100.0
+    //original+vec4((UV.x < (1.0-MULT)))*MULT;//UV.x > MULT && UV.x < MULT+0.1);
+    COLOR = downsampled;//original + (downsampled - original) * 1;//COLOR + (original - COLOR) * 0.01;//  + original * MULT*0.01;//new;//vec4(vec3(GetBrightness(original.rgb)-(threshold/10.0)),1.0);//original + new*MULT*0.5;// * (GetBrightness(original.rgb)-threshold)*1.0;// * vec4(vec3(1.0),MULT==1.0?1.0:0.0) ;//vec4(vec3(GetSaturation(original.rgb))*5.0,1.0);//original;
+    //highp vec4 original = texture(SCREEN_TEXTURE, UV);
+    //highp vec4 blurred = texture(BLURRED_TEXTURE, UV);
+    //COLOR = vec4(UV,0.0,1.0);//vec4(vec3(0.0),1.0);
+}
+
+highp float GetBrightness(highp vec3 rgb) {
+    return dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+}

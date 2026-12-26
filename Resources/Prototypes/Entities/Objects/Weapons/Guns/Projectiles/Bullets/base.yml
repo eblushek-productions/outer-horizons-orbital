@@ -1,6 +1,7 @@
 # One bullet to bring them all into the darkness and bind them
 - type: entity
   abstract: true
+  parent: VeryBrightBloom
   id: BaseBullet
   name: BaseBullet
   description: If you can see this you're probably dead!

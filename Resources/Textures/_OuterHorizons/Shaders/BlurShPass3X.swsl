@@ -1,0 +1,33 @@
+uniform sampler2D SCREEN_TEXTURE;
+//uniform highp vec2 SCREEN_PIXEL_SIZE; // Размер пикселя, полезно для смещения
+uniform sampler2D DOWNSCALED_TEXTURE;
+uniform highp float MULT;
+uniform highp float BACK;
+uniform highp vec2 PS;
+
+void fragment() {
+    highp float texelSize = 600.0/270000.0 * 2.0; // Смещение для выборок
+    highp vec4 color = vec4(0.0);
+    highp vec4 color2 = vec4(0.0);
+    highp vec2 nUV = vec2(UV.x,-UV.y+1.0);
+    // Простое размытие по 5 точкам
+    // Простое размытие по 5 точкам
+    color += texture(DOWNSCALED_TEXTURE, nUV + vec2(-texelSize * 5.0,0.0));
+    color += texture(DOWNSCALED_TEXTURE, nUV + vec2(-texelSize * 4.0,0.0)) * 2.0;
+    color += texture(DOWNSCALED_TEXTURE, nUV + vec2(-texelSize * 3.0,0.0)) * 3.0;
+    color += texture(DOWNSCALED_TEXTURE, nUV + vec2(-texelSize * 2.0,0.0)) * 4.0;
+    color += texture(DOWNSCALED_TEXTURE, nUV + vec2(-texelSize,0.0)) * 5.0;
+    color += texture(DOWNSCALED_TEXTURE, nUV) * 10.0;
+    color += texture(DOWNSCALED_TEXTURE, nUV + vec2(texelSize,0.0)) * 5.0;
+    color += texture(DOWNSCALED_TEXTURE, nUV + vec2(texelSize * 2.0,0.0)) * 4.0;
+    color += texture(DOWNSCALED_TEXTURE, nUV + vec2(texelSize * 3.0,0.0)) * 3.0;
+    color += texture(DOWNSCALED_TEXTURE, nUV + vec2(texelSize * 4.0,0.0)) * 2.0;
+    color += texture(DOWNSCALED_TEXTURE, nUV + vec2(texelSize * 5.0,0.0));
+    color /= 40.0;
+
+    color2 += texture(DOWNSCALED_TEXTURE, nUV + vec2(-texelSize,0.0)) * 5.0;
+    color2 += texture(DOWNSCALED_TEXTURE, nUV) * 10.0;
+    color2 += texture(DOWNSCALED_TEXTURE, nUV + vec2(texelSize,0.0)) * 5.0;
+    color2 /= 20.0;
+    COLOR = color2 + (color - color2) * 0.5;//color / 40.0;//texture(DOWNSCALED_TEXTURE, nUV);//color / 40.0; // Нормализация
+}

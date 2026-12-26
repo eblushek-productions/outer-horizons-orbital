@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ BaseStructure, BaseLightHousingDestructible ]
+  parent: [ BaseStructure, BaseLightHousingDestructible, VeryBrightBloom]
   id: LightPostSmall
   name: post light
   suffix: Always Powered

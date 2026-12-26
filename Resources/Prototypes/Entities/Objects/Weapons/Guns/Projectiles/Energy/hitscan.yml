@@ -1,5 +1,6 @@
 # Used to animate the hitscan effects because effectsystem doesn't support it
 - type: entity
+  parent: VeryBrightBloom
   id: HitscanEffect
   categories: [ HideSpawnMenu ]
   components:

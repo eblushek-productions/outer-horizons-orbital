@@ -1,0 +1,23 @@
+uniform sampler2D SCREEN_TEXTURE;
+uniform sampler2D BLURRED_TEXTURE;
+uniform highp float BloomIntensity = 1.5;
+uniform highp vec2 PixelSize = vec2(0.01,0.01);
+uniform highp vec2 UVScale = vec2(1.7777777,1.0);
+
+
+void fragment() {
+
+
+    highp vec2 newUV = vec2(round(UV.x/PixelSize.x*UVScale.x/5.0)*PixelSize.x/UVScale.x*5.0,round(UV.y/PixelSize.y*UVScale.y/5.0)*PixelSize.y/UVScale.y*5.0);
+    highp vec4 original = texture(SCREEN_TEXTURE, UV);//vec2(UV.x,-UV.y+1.0));
+    highp vec4 blurred = texture(BLURRED_TEXTURE, newUV);//vec2(UV.x,-UV.y+1.0));
+
+
+    COLOR = original + blurred*min(1.5,max(0.0,GetBrightness(blurred.rgb)*3.0-0.1));//original;//vec4(vec3(pow(GetBrightness(blurred.rgb)*2.0,2.0)),1.0);////original + (vec4(blurred.rgb,GetBrightness(blurred.rgb*5)) - original);//original + (blurred - original)*0.5;//vec4(blurred.rgb*BloomIntensity,blurred.a);
+
+}
+
+
+highp float GetBrightness(highp vec3 rgb) {
+    return dot(rgb, vec3(0.2126, 0.7152, 0.0722));
+}

@@ -6,10 +6,10 @@ using Robust.Shared.Audio.Systems;
 
 namespace Content.Server._OuterHorizons.Durability;
 
-public sealed class DurabilitySystem : SharedDurabilitySystem
+public sealed partial class DurabilitySystem : SharedDurabilitySystem
 {
-    [Dependency] private readonly SharedHandsSystem _hands = default!;
-    [Dependency] private readonly SharedAudioSystem _audio = default!;
+    [Dependency] private SharedHandsSystem _hands = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
 
     public override void Initialize()
     {

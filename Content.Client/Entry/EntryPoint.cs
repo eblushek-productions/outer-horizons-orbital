@@ -39,6 +39,9 @@ using Robust.Shared.ContentPack;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Replays;
 using Robust.Shared.Timing;
+using Content.Client._OuterHorizons.Bloom;
+using Content.Shared.Tag;
+using Robust.Client.GameObjects;
 
 namespace Content.Client.Entry
 {
@@ -78,6 +81,7 @@ namespace Content.Client.Entry
         [Dependency] private IEntitySystemManager _entitySystemManager = default!;
         [Dependency] private ClientsidePlaytimeTrackingManager _clientsidePlaytimeManager = default!;
         [Dependency] private ClientFeedbackManager _feedbackManager = null!;
+
 
         public override void PreInit()
         {
@@ -157,11 +161,13 @@ namespace Content.Client.Entry
             ContentContexts.SetupContexts(_inputManager.Contexts);
 
             _parallaxManager.LoadDefaultParallax();
-
+            var ov = new BloomSpriteAddOverlay(_logManager); // OH-Changes, postProcess
+            _overlayManager.AddOverlay(ov); // OH-Changes, postProcess
             _overlayManager.AddOverlay(new SingularityOverlay());
             _overlayManager.AddOverlay(new RadiationPulseOverlay());
             _overlayManager.AddOverlay(new ScreechShockWaveOverlay());
             _overlayManager.AddOverlay(new PostProcessOverlay()); // OH-Changes, postProcess
+            _overlayManager.AddOverlay(new BloomOverlay(ov,_logManager)); // OH-Changes, postProcess
             _chatManager.Initialize();
             _clientPreferencesManager.Initialize();
             _euiManager.Initialize();

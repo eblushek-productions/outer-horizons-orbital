@@ -2,9 +2,9 @@ using Robust.Shared.Containers;
 
 namespace Content.Shared._OuterHorizons.ContainerSprite;
 
-public sealed class InworldSpriteSystem : EntitySystem
+public sealed partial class InworldSpriteSystem : EntitySystem
 {
-    [Dependency] private readonly SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
     public override void Initialize()
     {
         base.Initialize();

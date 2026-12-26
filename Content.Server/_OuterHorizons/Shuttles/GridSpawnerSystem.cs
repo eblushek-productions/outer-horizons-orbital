@@ -9,12 +9,11 @@ using Robust.Shared.Utility;
 namespace Content.Server.GridControl.Systems;
 
 [UsedImplicitly]
-public sealed class GridSpawnerSystem : EntitySystem
+public sealed partial class GridSpawnerSystem : EntitySystem
 {
-    [Dependency] private readonly MapLoaderSystem _loader = default!;
-    [Dependency] private readonly MapSystem _mapSystem = default!;
-    [Dependency] private readonly TransformSystem _transform = default!;
-    [Dependency] private readonly ServerStationSystem _station = default!;
+    [Dependency] private MapLoaderSystem _loader = default!;
+    [Dependency] private TransformSystem _transform = default!;
+    [Dependency] private ServerStationSystem _station = default!;
 
     public override void Initialize()
     {

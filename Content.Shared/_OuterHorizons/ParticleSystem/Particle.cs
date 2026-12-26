@@ -21,7 +21,7 @@ namespace Content.Shared._OuterHorizons.ParticleSystem;
 
 
 
-[Prototype("particle")]
+[Prototype]
 public sealed partial class ParticlePrototype : IPrototype, IInheritingPrototype
 {
     [ViewVariables]
@@ -122,7 +122,7 @@ public sealed partial class ParticlesSpawnPrototype : IPrototype, IInheritingPro
 
 
 
-public class Gradient
+public sealed class Gradient
 {
     public List<Vector2> points = new List<Vector2>();
 
@@ -205,7 +205,7 @@ public static class ShittyPerlinNoice
     }
 }
 
-public class SpawnerData
+public sealed class SpawnerData
 {
     public SpawnerData(EntityUid uid)
     {

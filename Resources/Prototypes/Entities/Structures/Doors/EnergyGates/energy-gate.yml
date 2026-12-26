@@ -1,5 +1,5 @@
 - type: entity
-  parent: [ BaseStructure, StructureHealthDoor ]
+  parent: [ BaseStructure, StructureHealthDoor, VeryBrightBloom ]
   id: EnergyGate
   name: energy gate
   description: An advanced gate that permits one-way access and prevents tailgating.

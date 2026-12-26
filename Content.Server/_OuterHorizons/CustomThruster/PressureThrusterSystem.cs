@@ -9,11 +9,11 @@ using Robust.Shared.Timing;
 
 namespace Content.Server._OuterHorizons.CustomThruster;
 
-public sealed class PressureThrusterSystem : EntitySystem
+public sealed partial class PressureThrusterSystem : EntitySystem
 {
-    [Dependency] private readonly NodeContainerSystem _nodeContainerSystem = default!;
-    [Dependency] private readonly ThrusterSystem _thrusterSystem = default!;
-    [Dependency] private readonly IGameTiming _gameTiming = default!;
+    [Dependency] private NodeContainerSystem _nodeContainerSystem = default!;
+    [Dependency] private ThrusterSystem _thrusterSystem = default!;
+    [Dependency] private IGameTiming _gameTiming = default!;
 
     private EntityQuery<NodeContainerComponent> _nodeQuery;
 
