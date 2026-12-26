@@ -19,7 +19,7 @@ using Content.Shared._OuterHorizons.ParticleSystem;
 
 namespace Content.Client._OuterHorizons.ParticleSystem;
 
-public class Particle
+public sealed class Particle
 {
     public string id = "Grassa1";
 

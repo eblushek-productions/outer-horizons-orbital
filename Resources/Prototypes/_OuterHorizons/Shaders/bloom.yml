@@ -1,0 +1,12 @@
+- type: entity
+  id: BrightBloom
+  abstract: true
+  components:
+    - type: Bloom
+
+- type: entity
+  id: VeryBrightBloom
+  abstract: true
+  components:
+    - type: Bloom
+      vb: true

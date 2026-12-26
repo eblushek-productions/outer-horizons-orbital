@@ -1,5 +1,5 @@
 - type: entity
-  parent: BaseStructureComputer
+  parent: [ BaseStructureComputer, BrightBloom ]
   id: BaseComputer
   name: computer
   placement:

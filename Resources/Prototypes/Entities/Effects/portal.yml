@@ -1,6 +1,7 @@
 # Standing portals
 - type: entity
   abstract: true
+  parent: BrightBloom
   id: BasePortal
   name: bluespace portal
   description: Transports you to a linked destination!
@@ -38,7 +39,8 @@
   components:
   - type: Sprite
     layers:
-    - state: portal-red
+    - shader: unshaded
+      state: portal-red
   - type: PointLight
     color: OrangeRed
 
@@ -48,7 +50,8 @@
   components:
   - type: Sprite
     layers:
-    - state: portal-blue
+    - shader: unshaded
+      state: portal-blue
   - type: PointLight
     color: SkyBlue
 
@@ -58,7 +61,8 @@
   components:
   - type: Sprite
     layers:
-    - state: portal-artifact
+    - shader: unshaded
+      state: portal-artifact
   - type: PointLight
     color: "#ed85c2"
   - type: TimedDespawn
@@ -116,7 +120,8 @@
   - type: Sprite
     color: SkyBlue
     layers:
-    - state: portal
+    - shader: unshaded
+      state: portal
   - type: PointLight
     color: SkyBlue
 
@@ -127,6 +132,7 @@
   - type: Sprite
     color: OrangeRed
     layers:
-    - state: portal
+    - shader: unshaded
+      state: portal
   - type: PointLight
     color: OrangeRed

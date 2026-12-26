@@ -9,7 +9,7 @@ namespace Content.Shared._OuterHorizons.OrbitalGravity;
 /// <summary>
 /// Гравитация для кинематических тел в открытом космосе.
 /// </summary>
-public sealed class OrbitalKinematicGravitySystem : VirtualController
+public sealed partial class OrbitalKinematicGravitySystem : VirtualController
 {
     [Dependency] private SharedTransformSystem _xform = default!;
     [Dependency] private INetManager _net = default!;

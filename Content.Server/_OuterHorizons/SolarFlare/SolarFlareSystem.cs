@@ -4,10 +4,10 @@ using Content.Shared.Radiation.Components;
 
 namespace Content.Server._OuterHorizons.SolarFlare;
 
-public sealed class SolarFlareSystem : EntitySystem
+public sealed partial class SolarFlareSystem : EntitySystem
 {
 
-    [Dependency] private readonly RoundEndSystem _roundEnd = default!;
+    [Dependency] private RoundEndSystem _roundEnd = default!;
 
     public override void Initialize()
     {

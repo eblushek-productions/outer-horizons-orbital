@@ -141,7 +141,7 @@
 
 # APC under construction
 - type: entity
-  parent: [ BaseWallmountMetallic, StructureHealthMachineFlimsy ]
+  parent: [ BaseWallmountMetallic, StructureHealthMachineFlimsy]
   categories: [ HideSpawnMenu ]
   id: APCFrame
   name: APC frame
