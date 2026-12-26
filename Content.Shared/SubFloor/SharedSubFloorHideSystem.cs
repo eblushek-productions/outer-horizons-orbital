@@ -231,6 +231,7 @@ namespace Content.Shared.SubFloor
     [Serializable, NetSerializable]
     public enum SubfloorLayers : byte
     {
-        FirstLayer
+        FirstLayer,
+        SecondLayer // OH-Changes, у новых спрайтов чутка другая логика
     }
 }

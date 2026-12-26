@@ -81,9 +81,9 @@
   - type: ActivatableUI
     inHandsOnly: false
     key: enum.ApcUiKey.Key
-  # - type: Construction
-  #   graph: APC
-  #   node: apc
+  - type: Construction
+    graph: OH14_APC
+    node: OH14_APC
   - type: PowerNetworkBattery
     maxSupply: 10000
     maxChargeRate: 5000

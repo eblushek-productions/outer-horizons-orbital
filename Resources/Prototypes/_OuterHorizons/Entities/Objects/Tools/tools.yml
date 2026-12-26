@@ -47,7 +47,7 @@
 - type: entity
   name: отвертка
   parent: OH14_BaseItem
-  id: OH14_ScrewdriverBasic
+  id: OH14_Screwdriver
   description: Отвертка?
   components:
   - type: Appearance
@@ -92,7 +92,7 @@
 - type: entity
   name: гаечный ключ
   parent: [ OH14_ItemSFXTool, OH14_BaseItem ]
-  id: OH14_WrenchBasic
+  id: OH14_Wrench
   description: Универсальный инструмент для закрепа и открепа вашего оборудования.
   components:
   - type: Appearance

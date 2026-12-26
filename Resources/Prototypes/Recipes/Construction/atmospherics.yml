@@ -88,7 +88,7 @@
     values: [ GasPipeSensor, GasPipeSensorAlt1, GasPipeSensorAlt2 ]
   placementMode: AlignAtmosPipeLayers
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasPipeSensor, GasPipeSensorAlt1, GasPipeSensorAlt2 ]
   targetNode: sensor
@@ -100,7 +100,7 @@
   id: !type:CreateVariants
     values: [ GasPipeHalf, GasPipeHalfAlt1, GasPipeHalfAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasPipe, GasPipeAlt1, GasPipeAlt2 ]
   targetNode: half
@@ -110,7 +110,7 @@
   id: !type:CreateVariants
     values: [ GasPipeStraight, GasPipeStraightAlt1, GasPipeStraightAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasPipe, GasPipeAlt1, GasPipeAlt2 ]
   targetNode: straight
@@ -120,7 +120,7 @@
   id: !type:CreateVariants
     values: [ GasPipeBend, GasPipeBendAlt1, GasPipeBendAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasPipe, GasPipeAlt1, GasPipeAlt2 ]
   targetNode: bend
@@ -130,7 +130,7 @@
   id: !type:CreateVariants
     values: [ GasPipeTJunction, GasPipeTJunctionAlt1, GasPipeTJunctionAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasPipe, GasPipeAlt1, GasPipeAlt2 ]
   targetNode: tjunction
@@ -140,7 +140,7 @@
   id: !type:CreateVariants
     values: [ GasPipeFourway, GasPipeFourwayAlt1, GasPipeFourwayAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasPipe, GasPipeAlt1, GasPipeAlt2 ]
   targetNode: fourway
@@ -159,7 +159,7 @@
   id: !type:CreateVariants
     values: [ GasVentPump, GasVentPumpAlt1, GasVentPumpAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasUnary, GasUnaryAlt1, GasUnaryAlt2 ]
   targetNode: ventpump
@@ -169,7 +169,7 @@
   id: !type:CreateVariants
     values: [ GasPassiveVent, GasPassiveVentAlt1, GasPassiveVentAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasUnary, GasUnaryAlt1, GasUnaryAlt2 ]
   targetNode: passivevent
@@ -179,7 +179,7 @@
   id: !type:CreateVariants
     values: [ GasVentScrubber, GasVentScrubberAlt1, GasVentScrubberAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]  
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasUnary, GasUnaryAlt1, GasUnaryAlt2 ]
   targetNode: ventscrubber
@@ -189,7 +189,7 @@
   id: !type:CreateVariants
     values: [ GasOutletInjector, GasOutletInjectorAlt1, GasOutletInjectorAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasUnary, GasUnaryAlt1, GasUnaryAlt2 ]
   targetNode: outletinjector
@@ -201,7 +201,7 @@
   id: !type:CreateVariants
     values: [ GasPressurePump, GasPressurePumpAlt1, GasPressurePumpAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: pressurepump
@@ -211,7 +211,7 @@
   id: !type:CreateVariants
     values: [ GasVolumePump, GasVolumePumpAlt1, GasVolumePumpAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: volumepump
@@ -221,7 +221,7 @@
   id: !type:CreateVariants
     values: [ GasPassiveGate, GasPassiveGateAlt1, GasPassiveGateAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: passivegate
@@ -231,7 +231,7 @@
   id: !type:CreateVariants
     values: [ GasPressureRegulator, GasPressureRegulatorAlt1, GasPressureRegulatorAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: pressureregulator
@@ -241,7 +241,7 @@
   id: !type:CreateVariants
     values: [ GasValve, GasValveAlt1, GasValveAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: valve
@@ -251,7 +251,7 @@
   id: !type:CreateVariants
     values: [ SignalControlledValve, SignalControlledValveAlt1, SignalControlledValveAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: signalvalve
@@ -261,7 +261,7 @@
   id: !type:CreateVariants
     values: [ GasPort, GasPortAlt1, GasPortAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: port
@@ -271,7 +271,7 @@
   id: !type:CreateVariants
     values: [ GasDualPortVentPump, GasDualPortVentPumpAlt1, GasDualPortVentPumpAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasBinary, GasBinaryAlt1, GasBinaryAlt2 ]
   targetNode: dualportventpump
@@ -296,7 +296,7 @@
   id: !type:CreateVariants
     values: [ GasFilter, GasFilterAlt1, GasFilterAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasTrinary, GasTrinaryAlt1, GasTrinaryAlt2 ]
   targetNode: filter
@@ -319,7 +319,7 @@
   id: !type:CreateVariants
     values: [ GasMixer, GasMixerAlt1, GasMixerAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasTrinary, GasTrinaryAlt1, GasTrinaryAlt2 ]
   targetNode: mixer
@@ -342,7 +342,7 @@
   id: !type:CreateVariants
     values: [ PressureControlledValve, PressureControlledValveAlt1, PressureControlledValveAlt2 ]
   hide: !type:CreateVariants
-    values: [ false, true, true ]
+    values: [ true, true, true ] # OH-Changes, [ false, > [ true,
   graph: !type:CreateVariants
     values: [ GasTrinary, GasTrinaryAlt1, GasTrinaryAlt2 ]
   targetNode: pneumaticvalve

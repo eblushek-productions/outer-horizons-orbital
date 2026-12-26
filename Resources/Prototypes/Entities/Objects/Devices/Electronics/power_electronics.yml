@@ -48,9 +48,9 @@
   - type: PhysicalComposition
     materialComposition:
       Glass: 90
-  - type: Tag
-    tags:
-      - WallmountGeneratorElectronics
+  # - type: Tag
+  #   tags:
+  #     - WallmountGeneratorElectronics
 
 # APU
 - type: entity

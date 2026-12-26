@@ -1,0 +1,40 @@
+- type: lightMask
+  id: OH14_Light_cone_smoll
+  maskPath: /Textures/_OuterHorizons/Effects/LightMasks/cone_smoll.png
+  lightCones:
+  - direction: 0
+    innerWidth: 30
+    outerWidth: 60
+
+- type: lightMask
+  id: OH14_Light_circle
+  maskPath: /Textures/_OuterHorizons/Effects/LightMasks/circle.png
+  lightCones:
+  - direction: 0
+    innerWidth: 30
+    outerWidth: 60
+
+- type: lightMask
+  id: OH14_Light_cone
+  maskPath: /Textures/_OuterHorizons/Effects/LightMasks/cone.png
+  lightCones:
+  - direction: 0
+    innerWidth: 30
+    outerWidth: 60
+
+- type: lightMask
+  id: OH14_Light_double_cone
+  maskPath: /Textures/_OuterHorizons/Effects/LightMasks/double_cone.png
+  lightCones:
+  - direction: 0
+    innerWidth: 30
+    outerWidth: 60
+
+- type: lightMask
+  id: OH14_Light_cone_alt
+  maskPath: /Textures/_OuterHorizons/Effects/LightMasks/cone_alt.png
+  lightCones:
+  - direction: 0
+    innerWidth: 30
+    outerWidth: 60
+

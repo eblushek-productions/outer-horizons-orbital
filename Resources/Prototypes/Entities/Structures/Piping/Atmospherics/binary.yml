@@ -36,7 +36,7 @@
   name: gas pump
   description: A pump that moves gas by pressure.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -103,7 +103,7 @@
   name: volumetric gas pump
   description: A pump that moves gas by volume.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -179,7 +179,7 @@
   name: inlet pressure regulator
   description: A valve that releases gas when the inlet pressure exceeds a certain threshold.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -243,7 +243,7 @@
   name: passive gate
   description: A one-way air valve that does not require power.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -289,7 +289,7 @@
   name: manual valve
   description: A pipe with a valve that can be used to disable the flow of gas through it.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -354,7 +354,7 @@
   name: signal valve
   description: A pipe with a valve that can be controlled with signals.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -430,7 +430,7 @@
   name: connector port
   description: For connecting portable devices related to atmospherics control.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -476,7 +476,7 @@
   name: dual-port air vent
   description: Has a valve and a pump attached to it. There are two ports, one is an input for releasing air, the other is an output when siphoning.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -541,7 +541,7 @@
   name: gas recycler
   description: Recycles carbon dioxide and nitrous oxide. Heater and compressor not included.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:

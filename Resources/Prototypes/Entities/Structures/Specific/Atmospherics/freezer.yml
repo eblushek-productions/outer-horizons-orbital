@@ -17,15 +17,15 @@
   id: !type:CreateVariants
     values: [ GasVentPumpFreezer, GasVentPumpFreezerAlt1, GasVentPumpFreezerAlt2 ]
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
-    
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
+
 - type: entity
   parent: !type:CreateVariants
     sequences: [ [AirSensorFreezerBase, GasVentScrubber], [AirSensorFreezerBase, GasVentScrubberAlt1], [AirSensorFreezerBase, GasVentScrubberAlt2] ]
   id: !type:CreateVariants
     values: [ GasVentScrubberFreezer, GasVentScrubberFreezerAlt1, GasVentScrubberFreezerAlt2 ]
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
 
 # air alarm proto with auto: false to prevent the automatic switching of modes overriding the default values
 - type: entity

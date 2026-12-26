@@ -1,110 +1,113 @@
 - type: entity
-  abstract: true
-  id: OH14_BaseBatteryArray
+  # abstract: true
+  id: OH14_BatteryArray
   parent: [ OH14_BaseStructure, OH14_BaseMachine ]
   name: battery array
   description: Battery array description.
   placement:
     mode: SnapgridCenter
   components:
-    - type: AmbientSound
-      volume: -7
-      range: 3
-      sound:
-        path: /Audio/Ambience/Objects/buzzing.ogg
-    - type: Sprite
-      sprite: _OuterHorizons/Structures/Power/smes.rsi
-      snapCardinals: true
-      layers:
-        - state: smes
-        - map: ["enum.SmesVisualLayers.Charge"]
-          state: "smes-og1" # -og0 does not exist
-          shader: unshaded
-          visible: false
-        - map: ["enum.SmesVisualLayers.Input"]
-          state: "smes-oc0"
-          shader: unshaded
-        - map: ["enum.SmesVisualLayers.Output"]
-          state: "smes-op1"
-          shader: unshaded
-        # - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
-        #   state: smes-open
-    - type: Smes
-    - type: Appearance
-    - type: Battery
-      netsync: false
-      startingCharge: 0
-      maxCharge: 8000000
-    - type: ExaminableBattery
-    - type: NodeContainer
-      examinable: true
-      nodes:
-        input:
-          !type:CableTerminalPortNode
-          nodeGroupID: HVPower
-        output:
-          !type:CableDeviceNode
-          nodeGroupID: HVPower
-    - type: PowerMonitoringDevice
-      group: SMES
-      sourceNode: input
-      loadNode: output
-      collectionName: smes
-      sprite: Structures/Power/smes.rsi
-      state: static
-    - type: BatteryDischarger
-      voltage: High
-      node: output
-    - type: BatteryCharger
-      voltage: High
-      node: input
-    - type: PowerNetworkBattery
-      maxSupply: 150000
-      maxChargeRate: 5000
-      supplyRampTolerance: 5000
-      supplyRampRate: 1000
-    - type: PointLight
-      radius: 1.2
-      energy: 3.0
-      color: "#c9c042"
-      castShadows: false
-    - type: WiresPanel
-    - type: WiresVisuals
-    - type: Machine
-      board: SMESMachineCircuitboard
-    - type: StationInfiniteBatteryTarget
-    - type: Electrified
-      onHandInteract: false
-      onInteractUsing: false
-      onBump: false
-      requirePower: true
-      highVoltageNode: input
-      mediumVoltageNode: output
-    - type: Destructible
-      thresholds:
-      - trigger: !type:DamageTrigger
-          damage: 175
-        behaviors:
-        - !type:PlaySoundBehavior
-          sound:
-            collection: MetalBreak
-    - type: BatterySensor
-    - type: DeviceNetwork
-      deviceNetId: AtmosDevices
-      receiveFrequencyId: AtmosMonitor
-      transmitFrequencyId: AtmosMonitor
-      prefix: device-address-prefix-smes
-      sendBroadcastAttemptEvent: true
-      examinableAddress: true
-    - type: WiredNetwork
-    - type: BatteryInterface
-      minChargeRate: 5000
-      maxChargeRate: 150000
-      minSupply: 5000
-      maxSupply: 150000
-    # - type: UserInterface
-    #   interfaces:
-    #     enum.BatteryUiKey.Key:
-    #       type: BatteryBoundUserInterface
-    # - type: ActivatableUI
-    #   key: enum.BatteryUiKey.Key
+  - type: Construction
+    graph: OH14_BatteryArray
+    node: OH14_BatteryArray
+  - type: AmbientSound
+    volume: -7
+    range: 3
+    sound:
+      path: /Audio/Ambience/Objects/buzzing.ogg
+  - type: Sprite
+    sprite: _OuterHorizons/Structures/Power/smes.rsi
+    snapCardinals: true
+    layers:
+      - state: smes
+      - map: ["enum.SmesVisualLayers.Charge"]
+        state: "smes-og1" # -og0 does not exist
+        shader: unshaded
+        visible: false
+      - map: ["enum.SmesVisualLayers.Input"]
+        state: "smes-oc0"
+        shader: unshaded
+      - map: ["enum.SmesVisualLayers.Output"]
+        state: "smes-op1"
+        shader: unshaded
+      # - map: [ "enum.WiresVisualLayers.MaintenancePanel" ]
+      #   state: smes-open
+  - type: Smes
+  - type: Appearance
+  - type: Battery
+    netsync: false
+    startingCharge: 0
+    maxCharge: 8000000
+  - type: ExaminableBattery
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableTerminalPortNode
+        nodeGroupID: HVPower
+      output:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: PowerMonitoringDevice
+    group: SMES
+    sourceNode: input
+    loadNode: output
+    collectionName: smes
+    sprite: Structures/Power/smes.rsi
+    state: static
+  - type: BatteryDischarger
+    voltage: High
+    node: output
+  - type: BatteryCharger
+    voltage: High
+    node: input
+  - type: PowerNetworkBattery
+    maxSupply: 150000
+    maxChargeRate: 5000
+    supplyRampTolerance: 5000
+    supplyRampRate: 1000
+  - type: PointLight
+    radius: 1.2
+    energy: 3.0
+    color: "#c9c042"
+    castShadows: false
+  - type: WiresPanel
+  - type: WiresVisuals
+  - type: Machine
+    board: SMESMachineCircuitboard
+  - type: StationInfiniteBatteryTarget
+  - type: Electrified
+    onHandInteract: false
+    onInteractUsing: false
+    onBump: false
+    requirePower: true
+    highVoltageNode: input
+    mediumVoltageNode: output
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 175
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+  - type: BatterySensor
+  - type: DeviceNetwork
+    deviceNetId: AtmosDevices
+    receiveFrequencyId: AtmosMonitor
+    transmitFrequencyId: AtmosMonitor
+    prefix: device-address-prefix-smes
+    sendBroadcastAttemptEvent: true
+    examinableAddress: true
+  - type: WiredNetwork
+  - type: BatteryInterface
+    minChargeRate: 5000
+    maxChargeRate: 150000
+    minSupply: 5000
+    maxSupply: 150000
+  # - type: UserInterface
+  #   interfaces:
+  #     enum.BatteryUiKey.Key:
+  #       type: BatteryBoundUserInterface
+  # - type: ActivatableUI
+  #   key: enum.BatteryUiKey.Key

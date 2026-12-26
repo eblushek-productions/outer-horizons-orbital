@@ -89,7 +89,7 @@
     values: [ GasPipeHalf, GasPipeHalfAlt1, GasPipeHalfAlt2 ]
   suffix: Half
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -129,7 +129,7 @@
     values: [ GasPipeStraight, GasPipeStraightAlt1, GasPipeStraightAlt2 ]
   suffix: Straight
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -176,7 +176,7 @@
     values: [ GasPipeBend, GasPipeBendAlt1, GasPipeBendAlt2 ]
   suffix: Bend
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -230,7 +230,7 @@
     values: [ GasPipeTJunction, GasPipeTJunctionAlt1, GasPipeTJunctionAlt2 ]
   suffix: TJunction
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -277,7 +277,7 @@
     values: [ GasPipeFourway, GasPipeFourwayAlt1, GasPipeFourwayAlt2 ]
   suffix: Fourway
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:

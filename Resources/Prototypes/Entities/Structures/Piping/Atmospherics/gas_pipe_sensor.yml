@@ -5,7 +5,7 @@
   name: gas pipe sensor
   description: Reports on the status of the gas in the attached pipe network.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -73,7 +73,7 @@
     values: [ GasPipeSensorDistribution, GasPipeSensorDistributionAlt1, GasPipeSensorDistributionAlt2 ]
   suffix: Distribution
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -87,7 +87,7 @@
     values: [ GasPipeSensorWaste, GasPipeSensorWasteAlt1, GasPipeSensorWasteAlt2 ]
   suffix: Waste
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   components:
   - type: Label
     localizedLabel: gas-pipe-sensor-waste-loop
@@ -99,7 +99,7 @@
     values: [ GasPipeSensorMixedAir, GasPipeSensorMixedAirAlt1, GasPipeSensorMixedAirAlt2 ]
   suffix: Mixed air
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   components:
   - type: Label
     localizedLabel: gas-pipe-sensor-mixed-air
@@ -111,7 +111,7 @@
     values: [ GasPipeSensorTEGHot, GasPipeSensorTEGHotAlt1, GasPipeSensorTEGHotAlt2 ]
   suffix: TEG hot
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   components:
   - type: Label
     localizedLabel: gas-pipe-sensor-teg-hot-loop
@@ -123,7 +123,7 @@
     values: [ GasPipeSensorTEGCold, GasPipeSensorTEGColdAlt1, GasPipeSensorTEGColdAlt2 ]
   suffix: TEG cold
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   components:
   - type: Label
     localizedLabel: gas-pipe-sensor-teg-cold-loop

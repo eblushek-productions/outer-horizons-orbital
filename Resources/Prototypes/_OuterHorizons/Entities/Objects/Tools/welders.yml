@@ -3,6 +3,9 @@
   parent: [ OH14_ItemSFXAlt, OH14_BaseItem]
   id: OH14_BaseWelder
   components:
+  - type: Tag
+    tags:
+    - OH14_Tools
   - type: Sprite
     sprite: _OuterHorizons/Objects/Tools/welder.rsi
     layers:

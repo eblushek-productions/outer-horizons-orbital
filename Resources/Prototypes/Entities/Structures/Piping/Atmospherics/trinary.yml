@@ -35,7 +35,7 @@
   name: gas filter
   description: Very useful for filtering gases.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -98,7 +98,7 @@
   name: gas filter
   suffix: Flipped
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -151,7 +151,7 @@
   name: gas mixer
   description: Very useful for mixing gases.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -214,7 +214,7 @@
   name: gas mixer
   suffix: Flipped
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
@@ -264,7 +264,7 @@
   name: pneumatic valve
   description: A bidirectional valve controlled by pressure. Opens if the output pipe is lower than the pressure of the control pipe by 101.325 kPa.
   categories: !type:CreateVariants
-    sequences: [ [ ], [ HideSpawnMenu ], [ HideSpawnMenu ] ]
+    sequences: [ [ HideSpawnMenu ], [ HideSpawnMenu ], [ HideSpawnMenu ] ] # OH-Changes, [ ], > [ HideSpawnMenu ],
   placement:
     mode: AlignAtmosPipeLayers
   components:
