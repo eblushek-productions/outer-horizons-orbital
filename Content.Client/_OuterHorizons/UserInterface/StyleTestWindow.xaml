@@ -1,0 +1,14 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      Title="Style test"
+                      StyleClasses="OhWindowTerminal"
+                      HeaderClass="OhWindowTerminalHeader"
+                      SetSize="300 180">
+    <PanelContainer StyleClasses="OhPanel" Margin="6">
+        <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
+            <Button Text="Base button" />
+            <Button Text="Terminal button" StyleClasses="OhButtonTerminal" />
+            <Button Text="Disabled" StyleClasses="OhButtonTerminal" Disabled="True" />
+        </BoxContainer>
+    </PanelContainer>
+</controls:FancyWindow>

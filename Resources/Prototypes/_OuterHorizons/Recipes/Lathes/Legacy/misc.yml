@@ -109,7 +109,7 @@
 - type: latheRecipe
   id: OH14_DrinkCanister
   completetime: 2
-  result: OH14_DrinkCanister
+  result: OH14_BottleCanisterFuel
   materials:
     OH14_SheetIron: 100
 
