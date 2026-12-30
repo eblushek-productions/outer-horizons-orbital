@@ -46,12 +46,12 @@ public abstract partial class SharedTemperatureSystem : EntitySystem
         var mass = CompOrNull<PhysicsComponent>(entity)?.FixturesMass ?? 1f;
 
         // TODO: This assumes this is temperature for the whole body, but ideally we want it split into surface and internal temperature!
-        entity.Comp.HeatCapacity = mass * entity.Comp.SpecificHeat;
+        entity.Comp.HeatCapacity = (entity.Comp.MassOverride==null?mass:entity.Comp.MassOverride.Value) * entity.Comp.SpecificHeat;
     }
 
     private void OnMassDataChanged(Entity<TemperatureComponent> entity, ref MassDataChangedEvent args)
     {
-        entity.Comp.HeatCapacity = args.NewMass * entity.Comp.SpecificHeat;
+        entity.Comp.HeatCapacity = (entity.Comp.MassOverride==null?args.NewMass:entity.Comp.MassOverride.Value) * entity.Comp.SpecificHeat;
     }
 
     private void OnTemperatureChanged(Entity<TemperatureSpeedComponent> ent, ref TemperatureChangedEvent args)
