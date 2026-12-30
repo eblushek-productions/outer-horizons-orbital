@@ -7,7 +7,7 @@
     <PanelContainer StyleClasses="OhPanel" Margin="6">
         <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
             <Button Text="Base button" />
-            <Button Text="Terminal button" StyleClasses="OhButtonTerminal" />
+            <Button Text="Toggle" ToggleMode="True" StyleClasses="OhButtonTerminal" />
             <Button Text="Disabled" StyleClasses="OhButtonTerminal" Disabled="True" />
         </BoxContainer>
     </PanelContainer>
