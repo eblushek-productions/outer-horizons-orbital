@@ -2,6 +2,8 @@ using System.Linq;
 using System.Numerics;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
+using Content.Shared._OuterHorizons.Drill;
+using Content.Shared.Audio;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DeviceLinking.Events;
 using Content.Shared.Item;
@@ -22,6 +24,8 @@ public sealed partial class DrillSystem : EntitySystem
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedAmbientSoundSystem _ambient = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedStorageSystem _storage = default!;
 
     public override void Initialize()
@@ -62,7 +66,11 @@ public sealed partial class DrillSystem : EntitySystem
                 continue;
             }
 
-            if (!working || _timing.CurTime < drill.NextDrill || !_power.IsPowered(uid, receiver))
+            var active = working && _power.IsPowered(uid, receiver);
+            _ambient.SetAmbience(uid, active);
+            _appearance.SetData(uid, DrillVisuals.Active, active);
+
+            if (!active || _timing.CurTime < drill.NextDrill)
                 continue;
 
             drill.NextDrill = _timing.CurTime + drill.Interval;

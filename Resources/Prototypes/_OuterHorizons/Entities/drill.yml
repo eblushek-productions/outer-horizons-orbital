@@ -9,10 +9,26 @@
     noRot: false
   - type: Rotatable
   - type: Sprite
-    sprite: Structures/Machines/autolathe.rsi # placeholder sprite
-    state: icon
+    offset: "0, -0.5"
+    sprite: _OuterHorizons/Structures/drill.rsi
+    layers:
+    - state: icon
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.DrillVisuals.Active:
+        base:
+          True: { state: working }
+          False: { state: icon }
+  - type: AmbientSound
+    enabled: false
+    range: 8
+    volume: 4
+    sound:
+      path: /Audio/_OuterHorizons/Machines/mining.ogg
   - type: ApcPowerReceiver
-    powerLoad: 500
+    powerLoad: 100
   - type: DeviceNetwork
     deviceNetId: Wireless
     receiveFrequencyId: BasicDevice
@@ -36,9 +52,9 @@
       storagebase: !type:Container
         ents: []
   - type: Drill
-    width: 3
-    length: 2
-    interval: 1
+    width: 1
+    length: 1
+    interval: 0.5
     damage:
       types:
         Blunt: 15
