@@ -35,6 +35,12 @@ public sealed partial class DrillComponent : Component
     [DataField]
     public bool Enabled;
 
+    /// <summary>
+    /// Power consumption while the drill is working. Nothing is consumed otherwise.
+    /// </summary>
+    [DataField]
+    public float ActiveLoad = 1000;
+
     [DataField(customTypeSerializer: typeof(TimeOffsetSerializer)), AutoPausedField]
     public TimeSpan NextDrill;
 

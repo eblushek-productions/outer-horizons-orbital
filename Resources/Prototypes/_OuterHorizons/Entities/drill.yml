@@ -23,6 +23,18 @@
     - On
     - Off
     - Toggle
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,9,9
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
   - type: Drill
     width: 3
     length: 2

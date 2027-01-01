@@ -1,11 +1,15 @@
+using System.Linq;
 using System.Numerics;
+using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DeviceLinking.Events;
+using Content.Shared.Item;
+using Content.Shared.Storage;
+using Content.Shared.Storage.EntitySystems;
 using Content.Shared.Wall;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
-using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
 namespace Content.Server._OuterHorizons.Drill;
@@ -18,6 +22,7 @@ public sealed partial class DrillSystem : EntitySystem
     [Dependency] private PowerReceiverSystem _power = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
 
     public override void Initialize()
     {
@@ -43,10 +48,21 @@ public sealed partial class DrillSystem : EntitySystem
         var query = EntityQueryEnumerator<DrillComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var drill, out var xform))
         {
-            if (!drill.Enabled || _timing.CurTime < drill.NextDrill)
+            if (!TryComp<ApcPowerReceiverComponent>(uid, out var receiver))
                 continue;
 
-            if (!xform.Anchored || !_power.IsPowered(uid))
+            var working = drill.Enabled && xform.Anchored;
+            var load = working ? drill.ActiveLoad : 0f;
+
+            if (!MathHelper.CloseTo(receiver.Load, load))
+            {
+                _power.SetLoad(uid, load);
+                // Give the power net time to update before the first cycle.
+                drill.NextDrill = _timing.CurTime + drill.Interval;
+                continue;
+            }
+
+            if (!working || _timing.CurTime < drill.NextDrill || !_power.IsPowered(uid, receiver))
                 continue;
 
             drill.NextDrill = _timing.CurTime + drill.Interval;
@@ -68,6 +84,9 @@ public sealed partial class DrillSystem : EntitySystem
 
         targets.Remove(ent.Owner);
 
+        // Items are collected before damage is dealt, so stored items stay intact.
+        CollectItems(ent.Owner, targets);
+
         foreach (var target in targets)
         {
             _damageable.TryChangeDamage(target, ent.Comp.Damage, origin: ent.Owner);
@@ -76,6 +95,26 @@ public sealed partial class DrillSystem : EntitySystem
         foreach (var point in points)
         {
             TryDestroyTile(new MapCoordinates(point, xform.MapID));
+        }
+    }
+
+    private void CollectItems(EntityUid drill, HashSet<EntityUid> targets)
+    {
+        if (!TryComp<StorageComponent>(drill, out var storage))
+            return;
+
+        // ToList, because collected entities are removed from the set inside the loop.
+        foreach (var target in targets.ToList())
+        {
+            if (!TryComp<ItemComponent>(target, out var item))
+                continue;
+
+            // Fails for anchored items and when there is no free space.
+            if (!_storage.CanInsert(drill, target, out _, storage, item))
+                continue;
+
+            if (_storage.Insert(drill, target, out _, storageComp: storage, playSound: false))
+                targets.Remove(target);
         }
     }
 
