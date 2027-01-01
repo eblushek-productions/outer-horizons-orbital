@@ -1,0 +1,60 @@
+- type: entity
+  id: OH14_HeavyMiningDrill
+  parent: OH14_BaseMachinePowered
+  name: mining drill
+  description: Mining drill description.
+  components:
+  - type: Transform
+    noRot: false
+  - type: Rotatable
+  - type: Sprite
+    offset: "0, -0.5"
+    sprite: _OuterHorizons/Structures/drill.rsi
+    layers:
+    - state: icon
+      map: [ "base" ]
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.DrillVisuals.Active:
+        base:
+          True: { state: working }
+          False: { state: icon }
+  - type: AmbientSound
+    enabled: false
+    range: 8
+    volume: 4
+    sound:
+      path: /Audio/_OuterHorizons/Machines/mining.ogg
+  - type: ApcPowerReceiver
+    powerLoad: 100
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: BasicDevice
+  - type: WirelessNetwork
+    range: 200
+  - type: DeviceLinkSink
+    ports:
+    - On
+    - Off
+    - Toggle
+  - type: Storage
+    maxItemSize: Huge
+    grid:
+    - 0,0,9,9
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+  - type: Drill
+    width: 1
+    length: 1
+    interval: 0.1
+    damage:
+      types:
+        Blunt: 15
+        Structural: 50
