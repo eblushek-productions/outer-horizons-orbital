@@ -1234,3 +1234,5 @@ OH14_BaseWallStoneOre: OH14_BaseWallRock
 
 OH14_DrinkCup: null
 OH14_HydrogenCanister: null
+
+OH14_GravityGeneratorMini: OH14_Gravgen
