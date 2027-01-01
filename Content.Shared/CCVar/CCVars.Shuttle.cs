@@ -25,13 +25,13 @@ public sealed partial class CCVars
     ///     Whether the arrivals terminal should be on a planet map.
     /// </summary>
     public static readonly CVarDef<bool> ArrivalsPlanet =
-        CVarDef.Create("shuttle.arrivals_planet", true, CVar.SERVERONLY);
+        CVarDef.Create("shuttle.arrivals_planet", false, CVar.SERVERONLY); // OH-Changes, true > false
 
     /// <summary>
     ///     Whether the arrivals shuttle is enabled.
     /// </summary>
     public static readonly CVarDef<bool> ArrivalsShuttles =
-        CVarDef.Create("shuttle.arrivals", true);
+        CVarDef.Create("shuttle.arrivals", false); // OH-Changes, true > false
 
     /// <summary>
     ///     The map to use for the arrivals station.

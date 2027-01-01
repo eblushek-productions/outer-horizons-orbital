@@ -402,7 +402,7 @@ public sealed partial class CCVars
     ///     The id of the sound collection to randomly choose a sound from and play when the round ends.
     /// </summary>
     public static readonly CVarDef<string> RoundEndSoundCollection =
-        CVarDef.Create("game.round_end_sound_collection", "RoundEnd", CVar.SERVERONLY);
+        CVarDef.Create("game.round_end_sound_collection", "OH14_RoundEnd", CVar.SERVERONLY); // OH-Changes, RoundEnd > OH14_RoundEnd
 
     /// <summary>
     ///     Whether or not to add every player as a global override to PVS at round end.
@@ -471,7 +471,7 @@ public sealed partial class CCVars
     /// Only visible to whitelisted players.
     /// </summary>
     public static readonly CVarDef<bool> ShowNewPlayerIcons =
-        CVarDef.Create("game.show_new_player_icons", true, CVar.REPLICATED | CVar.CLIENT | CVar.ARCHIVE);
+        CVarDef.Create("game.show_new_player_icons", false, CVar.REPLICATED | CVar.CLIENT | CVar.ARCHIVE); // OH-Changes, true > false
 
     /// <summary>
     /// The minutes under which a new player will have an indicator above their sprite, when <see cref="ShowNewPlayerIcons"/> is true.
