@@ -32,9 +32,9 @@
         !type:CableDeviceNode
         nodeGroupID: MVPower
         enabled: false
-  # - type: Construction
-  #   graph: OH14_GeneratorTEF
-  #   node: OH14_GeneratorTEF
+  - type: Construction
+    graph: OH14_GeneratorTEF
+    node: OH14_GeneratorTEF
   - type: AmbientSound
     range: 4
     volume: -5

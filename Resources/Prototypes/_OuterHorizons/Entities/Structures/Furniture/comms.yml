@@ -42,6 +42,6 @@
             max: 1
       - !type:DoActsBehavior
         acts: [ "Destruction" ]
-  # - type: Construction
-  #   graph: OH14_Table
-  #   node: TableFrame
+  - type: Construction
+    graph: OH14_Table
+    node: TableFrame

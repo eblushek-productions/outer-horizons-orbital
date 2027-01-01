@@ -6,9 +6,9 @@
   name: basic handheld drill
   description: Basic handheld drill description.
   components:
-  # - type: Construction
-  #   graph: OH14_MiningDrill
-  #   node: OH14_MiningDrill
+  - type: Construction
+    graph: OH14_MiningDrill
+    node: OH14_MiningDrill
   - type: Appearance
   - type: InworldSprite
   - type: GenericVisualizer
@@ -58,9 +58,9 @@
   id: OH14_MiningDrillT2
   name: improved handheld drill
   components:
-  # - type: Construction
-  #   graph: OH14_MiningDrill
-  #   node: OH14_MiningDrillT2
+  - type: Construction
+    graph: OH14_MiningDrill
+    node: OH14_MiningDrillT2
   - type: GenericVisualizer
     visuals:
       enum.InworldSpriteState.State:
@@ -87,9 +87,9 @@
   id: OH14_MiningDrillT3
   name: advanced handheld drill
   components:
-  # - type: Construction
-  #   graph: OH14_MiningDrill
-  #   node: OH14_MiningDrillT3
+  - type: Construction
+    graph: OH14_MiningDrill
+    node: OH14_MiningDrillT3
   - type: GenericVisualizer
     visuals:
       enum.InworldSpriteState.State:
@@ -186,9 +186,9 @@
   name: handheld drill frame
   description: Handheld drill frame description.
   components:
-  # - type: Construction
-  #   graph: OH14_MiningDrill
-  #   node: start
+  - type: Construction
+    graph: OH14_MiningDrill
+    node: start
   - type: Item
     size: Normal
   - type: Sprite

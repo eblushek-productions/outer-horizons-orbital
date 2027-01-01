@@ -127,9 +127,9 @@
   - type: ExplosionResistance
     damageCoefficient: 0.50
   - type: AntiRottingContainer
-  # - type: Construction
-  #   graph: OH14_Crate
-  #   node: OH14_Crate
+  - type: Construction
+    graph: OH14_Crate
+    node: OH14_Crate
   - type: Sprite
     sprite: _OuterHorizons/Structures/Storage/cabinet.rsi
     layers:

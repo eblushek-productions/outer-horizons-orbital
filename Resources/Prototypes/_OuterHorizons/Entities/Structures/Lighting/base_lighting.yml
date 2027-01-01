@@ -55,9 +55,9 @@
   suffix: Always powered
   description: "An always powered light."
   components:
-  # - type: Construction
-  #   graph: LightFixture
-  #   node: tubeLight
+  - type: Construction
+    graph: OH14_Lights
+    node: OH14_PoweredlightEmpty
   - type: Sprite
     sprite: _OuterHorizons/Structures/Wallmounts/Lighting/light_tube.rsi
     drawdepth: WallMountedItems
@@ -182,9 +182,9 @@
   suffix: Always Powered
   description: "An always powered light."
   components:
-  # - type: Construction
-  #   graph: LightFixture
-  #   node: bulbLight
+  - type: Construction
+    graph: OH14_Lights
+    node: OH14_PoweredSmallLightEmpty
   - type: AmbientSound
     volume: -15
     range: 2

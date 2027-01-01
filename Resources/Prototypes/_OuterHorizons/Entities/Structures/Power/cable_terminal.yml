@@ -32,9 +32,9 @@
     - type: SubFloorHide
       blockAmbience: false
       blockInteractions: false
-    # - type: Construction
-    #   graph: OH14_CableTerminal
-    #   node: cable_terminal
+    - type: Construction
+      graph: OH14_CableTerminal
+      node: cable_terminal
     - type: NodeContainer
       nodes:
         powerHV:

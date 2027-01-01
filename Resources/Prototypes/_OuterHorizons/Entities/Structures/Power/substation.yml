@@ -130,9 +130,9 @@
     requirePower: true
     highVoltageNode: input
     mediumVoltageNode: output
-  # - type: Construction
-  #   graph: OH14_SubstationFrame
-  #   node: OH14_Substation
+  - type: Construction
+    graph: OH14_SubstationFrame
+    node: OH14_Substation
 
 - type: entity
   id: OH14_BaseSubstationWall
@@ -199,9 +199,9 @@
       - !type:PlaySoundBehavior
         sound:
           collection: MetalGlassBreak
-  # - type: Construction
-  #   graph: OH14_SubstationWallmount
-  #   node: OH14_SubstationWallmount
+  - type: Construction
+    graph: OH14_SubstationWallmount
+    node: OH14_SubstationWallmount
   - type: Explosive
     explosionType: Default
     maxIntensity: 50

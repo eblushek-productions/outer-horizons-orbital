@@ -160,9 +160,9 @@
   - type: Sprite
     sprite: _OuterHorizons/Structures/Power/apc.rsi
     state: frame
-  # - type: Construction
-  #   graph: OH14_APC
-  #   node: apcFrame
+  - type: Construction
+    graph: OH14_APC
+    node: apcFrame
   - type: Destructible
     thresholds:
     - trigger:
