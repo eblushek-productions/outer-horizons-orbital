@@ -1,5 +1,5 @@
 - type: entity
-  id: OHMiningDrill
+  id: OH14_HeavyMiningDrill
   parent: OH14_BaseMachinePowered
   name: mining drill
   description: Mining drill description.
