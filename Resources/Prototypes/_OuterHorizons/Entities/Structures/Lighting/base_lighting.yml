@@ -26,6 +26,7 @@
       state: glow
       shader: unshaded
   - type: PointLight
+    lightMask: OH14_Light_circle
     color: "#99A8B2" # FFE4CE > c1cbce
     energy: 0.8
     radius: 10
@@ -181,43 +182,44 @@
   suffix: Always Powered
   description: "An always powered light."
   components:
-    # - type: Construction
-    #   graph: LightFixture
-    #   node: bulbLight
-    - type: AmbientSound
-      volume: -15
-      range: 2
-      sound:
-        path: /Audio/Ambience/Objects/light_hum.ogg
-    - type: Sprite
-      sprite: _OuterHorizons/Structures/Wallmounts/Lighting/light_small.rsi
-      state: base
-    - type: PointLight
-      color: "#FFE4CE" # c1cbce > FFE4CE
-      energy: 1.0
-      radius: 6
-      softness: 1.1
-      enabled: true
-    - type: Fixtures
-      fixtures:
-        fix1:
-          shape:
-            !type:PhysShapeAabb
-            bounds: "-0.1,0.255,0.1,0.5"
-          density: 190
-          mask:
-          - None
-          layer:
-          - TabletopMachineLayer
-    - type: Destructible
-      thresholds:
-      - trigger:
-          !type:DamageTrigger
-          damage: 25
-        behaviors:
-        - !type:EmptyAllContainersBehaviour
-        - !type:DoActsBehavior
-          acts: ["Destruction"]
+  # - type: Construction
+  #   graph: LightFixture
+  #   node: bulbLight
+  - type: AmbientSound
+    volume: -15
+    range: 2
+    sound:
+      path: /Audio/Ambience/Objects/light_hum.ogg
+  - type: Sprite
+    sprite: _OuterHorizons/Structures/Wallmounts/Lighting/light_small.rsi
+    state: base
+  - type: PointLight
+    lightMask: OH14_Light_circle
+    color: "#FFE4CE" # c1cbce > FFE4CE
+    energy: 1.0
+    radius: 6
+    softness: 1.1
+    enabled: true
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.1,0.255,0.1,0.5"
+        density: 190
+        mask:
+        - None
+        layer:
+        - TabletopMachineLayer
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 25
+      behaviors:
+      - !type:EmptyAllContainersBehaviour
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
 
 - type: entity
   parent: OH14_SmallLight

@@ -52,7 +52,7 @@
         mask:
         - HighImpassable
   - type: PointLight
-    mask: /Textures/_OuterHorizons/Effects/LightMasks/circle.png
+    lightMask: OH14_Light_circle
     color: "#dabeab"
     enabled: false
     radius: 8
@@ -103,7 +103,7 @@
         visible: false
         map: [ "light" ]
   - type: PointLight
-    mask: /Textures/_OuterHorizons/Effects/LightMasks/cone.png
+    lightMask: OH14_Light_cone
     color: "#dabeab"
     enabled: false
     radius: 12

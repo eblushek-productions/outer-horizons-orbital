@@ -32,6 +32,7 @@
         type: PowerChargeBoundUserInterface
   - type: Appearance
   - type: PointLight
+    lightMask: OH14_Light_circle
     radius: 2.5
     energy: 0.5
     castShadows: false

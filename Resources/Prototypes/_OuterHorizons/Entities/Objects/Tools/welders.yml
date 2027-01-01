@@ -89,6 +89,7 @@
     qualities: [ Welding ]
   - type: Welder
   - type: PointLight
+    lightMask: OH14_Light_circle
     enabled: false
     radius: 1.5
     color: orange

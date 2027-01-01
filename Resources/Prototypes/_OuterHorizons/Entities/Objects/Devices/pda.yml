@@ -77,6 +77,7 @@
     # - Belt
   - type: UnpoweredFlashlight
   - type: PointLight
+    lightMask: OH14_Light_circle
     color: "#8DB5DA"
     enabled: false
     radius: 2
@@ -84,7 +85,6 @@
     softness: 5
     autoRot: true
     # netsync: false
-    lightMask: OH14_Light_cone_smoll
   - type: Ringer
   - type: RingerUplink
   - type: DeviceNetwork

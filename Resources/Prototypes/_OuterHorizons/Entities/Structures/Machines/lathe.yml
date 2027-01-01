@@ -90,10 +90,10 @@
     graph: OH14_AutolatheFrame
     node: OH14_Autolathe
   - type: PointLight
+    lightMask: OH14_Light_circle
     radius: 2
     energy: 5.0
     enabled: false
-    lightMask: ConeSingle
     autoRot: true
     offset: "0, 0.5" # shine from the top, not bottom of the computer
     castShadows: false
@@ -159,10 +159,10 @@
     graph: OH14_AutolatheFrame
     node: OH14_AutoLatheTools
   - type: PointLight
+    lightMask: OH14_Light_circle
     radius: 2
     energy: 5.0
     enabled: false
-    lightMask: ConeSingle
     autoRot: true
     offset: "0, 0.5" # shine from the top, not bottom of the computer
     castShadows: false

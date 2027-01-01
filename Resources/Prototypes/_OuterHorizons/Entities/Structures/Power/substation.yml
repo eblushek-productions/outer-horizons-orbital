@@ -78,6 +78,7 @@
     maxCharge: 2500000
     startingCharge: 0
   - type: PointLight
+    lightMask: OH14_Light_circle
     radius: 1.5
     energy: 1
     color: "#34e06d"
@@ -145,6 +146,7 @@
   - type: AmbientSound
     range: 2
   - type: PointLight
+    lightMask: OH14_Light_circle
     radius: 1.5
     energy: 3
     color: "#34e06d" # Corvax-Resprite

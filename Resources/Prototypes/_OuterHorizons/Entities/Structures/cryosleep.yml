@@ -43,6 +43,7 @@
   - type: ExitContainerOnMove
     containerId: storage
   - type: PointLight
+    lightMask: OH14_Light_circle
     color: Lime
     radius: 1.5
     energy: 0.5

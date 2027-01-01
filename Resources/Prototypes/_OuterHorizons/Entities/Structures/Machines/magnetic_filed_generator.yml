@@ -31,6 +31,9 @@
     energy: 2.0
     enabled: false
     color: "#65B4BD"
+    lightMask: OH14_Light_shield
+  - type: RotatingLight
+    speed: 120
   - type: LitOnPowered
   - type: AmbientOnPowered
   - type: AmbientSound

@@ -15,6 +15,14 @@
     outerWidth: 60
 
 - type: lightMask
+  id: OH14_Light_shield
+  maskPath: /Textures/_OuterHorizons/Effects/LightMasks/shield.png
+  lightCones:
+  - direction: 0
+    innerWidth: 30
+    outerWidth: 60
+
+- type: lightMask
   id: OH14_Light_cone
   maskPath: /Textures/_OuterHorizons/Effects/LightMasks/cone.png
   lightCones:
@@ -38,3 +46,10 @@
     innerWidth: 30
     outerWidth: 60
 
+- type: lightMask
+  id: OH14_Light_cone_smoll_alt
+  maskPath: /Textures/_OuterHorizons/Effects/LightMasks/cone_smoll_alt.png
+  lightCones:
+  - direction: 0
+    innerWidth: 30
+    outerWidth: 60

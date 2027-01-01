@@ -67,6 +67,7 @@
     supplyRampTolerance: 5000
     supplyRampRate: 1000
   - type: PointLight
+    lightMask: OH14_Light_circle
     radius: 1.2
     energy: 3.0
     color: "#c9c042"

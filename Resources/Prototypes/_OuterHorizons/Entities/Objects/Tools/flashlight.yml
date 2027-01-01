@@ -72,12 +72,12 @@
     size: Normal
     sprite: _OuterHorizons/Objects/Tools/flashlight.rsi
   - type: PointLight
+    lightMask: OH14_Light_cone_smoll
     color: "#dabeab"
     enabled: false
-    mask: /Textures/_OuterHorizons/Effects/LightMasks/cone_smoll.png
+    netsync: false
     autoRot: true
     radius: 6
-    netsync: false
   - type: Appearance
 
 - type: entity
