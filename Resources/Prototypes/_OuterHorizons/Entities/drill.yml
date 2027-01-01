@@ -1,0 +1,33 @@
+- type: entity
+  id: OHMiningDrill
+  parent: BaseMachinePowered
+  categories: [ ForkFiltered ]
+  name: mining drill
+  description: Mining drill description.
+  components:
+  - type: Transform
+    noRot: false
+  - type: Rotatable
+  - type: Sprite
+    sprite: Structures/Machines/autolathe.rsi # placeholder sprite
+    state: icon
+  - type: ApcPowerReceiver
+    powerLoad: 500
+  - type: DeviceNetwork
+    deviceNetId: Wireless
+    receiveFrequencyId: BasicDevice
+  - type: WirelessNetwork
+    range: 200
+  - type: DeviceLinkSink
+    ports:
+    - On
+    - Off
+    - Toggle
+  - type: Drill
+    width: 3
+    length: 2
+    interval: 1
+    damage:
+      types:
+        Blunt: 15
+        Structural: 50
