@@ -3,10 +3,11 @@
                       Title="Style test"
                       StyleClasses="OhWindowTerminal"
                       HeaderClass="OhWindowTerminalHeader"
-                      SetSize="300 180">
+                      SetSize="300 300">
     <PanelContainer StyleClasses="OhPanel" Margin="6">
         <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
             <Button Text="Base button" />
+            <Button Text="Base toggle" ToggleMode="True" />
             <Button Text="Toggle" ToggleMode="True" StyleClasses="OhButtonTerminal" />
             <Button Text="Disabled" StyleClasses="OhButtonTerminal" Disabled="True" />
         </BoxContainer>

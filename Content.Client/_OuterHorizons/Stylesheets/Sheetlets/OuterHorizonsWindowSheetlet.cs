@@ -20,13 +20,13 @@ public sealed class OuterHorizonsWindowSheetlet : Sheetlet<NanotrasenStylesheet>
     {
         // Базовое FancyWindow
         var background = Box(sheet, "oh_window_background.png", "button.svg.96dpi.png", 8);
-        background.SetContentMarginOverride(StyleBox.Margin.All, 18);
+        background.SetContentMarginOverride(StyleBox.Margin.All, 24);
         background.TextureScale = new Vector2(4, 4);
         var header = Header(sheet, "oh_window_header.png");
 
         // Подложка: отступ 12, чтобы скошенные углы и винты не тянулись
         var panel = Box(sheet, "oh_panel_background.png", "button.svg.96dpi.png", 12);
-        panel.SetContentMarginOverride(StyleBox.Margin.All, 18);
+        panel.SetContentMarginOverride(StyleBox.Margin.All, 24);
         panel.TextureScale = new Vector2(4, 4);
 
         // Стиль "Terminal"
