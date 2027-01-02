@@ -8,6 +8,8 @@
         <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="6">
             <Button Text="Base button" />
             <Button Text="Base toggle" ToggleMode="True" />
+            <controls:SwitchButton Text="Switch" />
+            <controls:SwitchButton />
             <Button Text="Toggle" ToggleMode="True" StyleClasses="OhButtonTerminal" />
             <Button Text="Disabled" StyleClasses="OhButtonTerminal" Disabled="True" />
         </BoxContainer>

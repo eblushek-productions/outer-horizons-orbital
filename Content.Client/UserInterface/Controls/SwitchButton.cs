@@ -83,11 +83,11 @@ namespace Content.Client.UserInterface.Controls
             Label.Visible = false;
 
             OffStateLabel = new Label();
-            OffStateLabel.Text = Loc.GetString("toggle-switch-default-off-state-label");
+            // OffStateLabel.Text = Loc.GetString("toggle-switch-default-off-state-label"); // OH-Changes, newUI
             OffStateLabel.ReservesSpace = true;
 
             OnStateLabel = new Label();
-            OnStateLabel.Text = Loc.GetString("toggle-switch-default-on-state-label");
+            // OnStateLabel.Text = Loc.GetString("toggle-switch-default-on-state-label"); // OH-Changes, newUI
             OnStateLabel.ReservesSpace = true;
             OnStateLabel.Visible = false;
 
