@@ -12,7 +12,7 @@ namespace Content.Client._OuterHorizons.Stylesheets.Sheetlets;
 [CommonSheetlet]
 public sealed class OuterHorizonsIndicatorSheetlet : Sheetlet<NanotrasenStylesheet>
 {
-    private const float Scale = 3f;
+    private const float Scale = 2.5f;
     public override StyleRule[] GetRules(NanotrasenStylesheet sheet, object config)
     {
         var rules = new List<StyleRule>

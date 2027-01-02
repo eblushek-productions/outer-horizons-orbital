@@ -30,28 +30,54 @@ public sealed class OuterHorizonsButtonSheetlet : Sheetlet<NanotrasenStylesheet>
         return rules.ToArray();
     }
 
-    // Спрайт нажатия обычной кнопки. Пока oh_button_pressed.png нет, ничего не меняется.
+    // Спрайт нажатия обычной кнопки. Пока button.svg.96dpi_pressed.png нет, ничего не меняется.
     private static void AddBasePressed(List<StyleRule> rules, NanotrasenStylesheet sheet)
     {
+        // OpenLeft, OpenRight и OpenBoth выглядят как обычная кнопка
+        string[] openClasses =
+        [
+            StyleClass.ButtonOpenLeft,
+            StyleClass.ButtonOpenRight,
+            StyleClass.ButtonOpenBoth,
+        ];
+
+        var normalBox = StyleBoxHelpers.BaseStyleBox(sheet);
+
+        foreach (var openClass in openClasses)
+        {
+            // Класс кнопки повторён, чтобы перекрыть официальное правило
+            rules.Add(E<ContainerButton>()
+                .Class(ContainerButton.StyleClassButton)
+                .Class(ContainerButton.StyleClassButton)
+                .Class(openClass)
+                .Box(normalBox));
+        }
+
         if (!sheet.TryGetTexture(new ResPath("button.svg.96dpi_pressed.png"), out var pressed))
             return;
+
+        var pressedBox = Box(pressed);
 
         rules.Add(E<ContainerButton>()
             .Class(ContainerButton.StyleClassButton)
             .Pseudo(ContainerButton.StylePseudoClassPressed)
-            .Box(Box(pressed)));
+            .Box(pressedBox));
 
-        // Кнопки со срезанными краями: та же нарезка, что в официальном StyleBoxHelpers.
-        var openLeft = Slice(StyleBoxHelpers.OpenLeftStyleBox(sheet), pressed, 10, 14);
-        var openRight = Slice(StyleBoxHelpers.OpenRightStyleBox(sheet), pressed, 0, 14);
+        foreach (var openClass in openClasses)
+        {
+            rules.Add(E<ContainerButton>()
+                .Class(ContainerButton.StyleClassButton)
+                .Class(ContainerButton.StyleClassButton)
+                .Class(openClass)
+                .Pseudo(ContainerButton.StylePseudoClassPressed)
+                .Box(pressedBox));
+        }
+
+        // Квадратные кнопки: та же нарезка, что в официальном StyleBoxHelpers
         var square = Slice(StyleBoxHelpers.SquareStyleBox(sheet), pressed, 10, 3);
-
-        AddPressed(rules, StyleClass.ButtonOpenLeft, openLeft);
-        AddPressed(rules, StyleClass.ButtonOpenRight, openRight);
-        AddPressed(rules, StyleClass.ButtonOpenBoth, square);
         AddPressed(rules, StyleClass.ButtonSquare, square);
 
-        // Маленькие кнопки используют другую текстуру, оставляем её.
+        // Маленькие кнопки используют другую текстуру, оставляем её
         AddPressed(rules, StyleClass.ButtonSmall, StyleBoxHelpers.SmallStyleBox(sheet));
     }
 
