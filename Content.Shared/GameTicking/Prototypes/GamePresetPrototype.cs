@@ -39,4 +39,11 @@ public sealed partial class GamePresetPrototype : IPrototype
     /// </summary>
     [DataField("supportedMaps")]
     public ProtoId<GameMapPoolPrototype>? MapPool;
+    // OH-Changes-start, startTitle
+    [DataField]
+    public string? IntroText;
+
+    [DataField]
+    public Robust.Shared.Utility.ResPath? IntroBackground;
+    // OH-Changes-end
 }

@@ -25,7 +25,7 @@
     # outerClothing: OH14_ClothingOuterCoatRre
     jumpsuit: OH14_ClothingJumpsuitXimura
     # pants: OH14_ClothingPantsBase
-    back: ClothingBackpackSatchelBasic
+    back: ClothingBackpackSatchelBase
     shoes: OH14_ClothingShoesBase
     id: OH14_PDARRE
     pocket2: OH14_ClothingMaskGas
@@ -61,7 +61,7 @@
     # outerClothing: OH14_ClothingOuterCoatRre
     jumpsuit: OH14_ClothingJumpsuitRRECommander
     # pants: OH14_ClothingPantsBase
-    back: ClothingBackpackSatchelBasic
+    back: ClothingBackpackSatchelBase
     shoes: OH14_ClothingShoesBase
     id: OH14_PDARRECommander
     pocket2: OH14_ClothingMaskGas

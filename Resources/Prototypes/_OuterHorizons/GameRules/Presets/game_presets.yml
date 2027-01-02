@@ -37,6 +37,8 @@
   name: adventure-title
   showInVote: true
   description: adventure-description
+  introText: intro-titles-example
+  introBackground: /Textures/_OuterHorizons/LobbyScreens/orbiting.png
   rules:
     - OH14_MeteorSwarmScheduler
     - OH14_BasicStationEventScheduler
