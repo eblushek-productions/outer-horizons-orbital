@@ -24,4 +24,10 @@ public static class OuterHorizonsPalettes
     {
         return new Color(color.R * factor, color.G * factor, color.B * factor, color.A);
     }
+
+    // Цвета светодиода индикатора
+    public static readonly Color IndicatorOff = Color.FromHex("#606060");
+    public static readonly Color IndicatorGreen = Color.FromHex("#3FD65A");
+    public static readonly Color IndicatorYellow = Color.FromHex("#F2D43D");
+    public static readonly Color IndicatorOrange = Color.FromHex("#ff850b");
 }
